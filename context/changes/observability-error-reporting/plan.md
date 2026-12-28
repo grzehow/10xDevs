@@ -286,27 +286,27 @@ None: no schema, data or environment variable changes. Rollback is a code revert
 
 #### Automated
 
-- [x] 2.1 Lint passes: `npm run lint`
-- [x] 2.2 Unit tests pass, including `weights-load.test.ts` and the new `upload.test.ts` case: `npm test`
-- [x] 2.3 Astro check and production build pass: `npx astro check && npm run build`
+- [x] 2.1 Lint passes: `npm run lint` — c13ecca
+- [x] 2.2 Unit tests pass, including `weights-load.test.ts` and the new `upload.test.ts` case: `npm test` — c13ecca
+- [x] 2.3 Astro check and production build pass: `npx astro check && npm run build` — c13ecca
 
 #### Manual
 
-- [x] 2.4 Normal flow unchanged: a valid CSV renders the ranked list with HTTP 200 and a bad CSV shows the file error with HTTP 200
-- [x] 2.5 With a temporarily wrong table name (not committed), `/dashboard` upload and `/admin/weights` return 503 with their messages and one `weights.load_failed` line with a PostgREST `code` is logged
-- [x] 2.6 `npm run smoke` passes against the cloud Supabase project with unchanged expectations
+- [x] 2.4 Normal flow unchanged: a valid CSV renders the ranked list with HTTP 200 and a bad CSV shows the file error with HTTP 200 — c13ecca
+- [x] 2.5 With a temporarily wrong table name (not committed), `/dashboard` upload and `/admin/weights` return 503 with their messages and one `weights.load_failed` line with a PostgREST `code` is logged — c13ecca
+- [x] 2.6 `npm run smoke` passes against the cloud Supabase project with unchanged expectations — c13ecca
 
 ### Phase 3: Auth path
 
 #### Automated
 
-- [ ] 3.1 Lint passes: `npm run lint`
-- [ ] 3.2 Unit tests pass, including `session.test.ts` and `service-unavailable.test.ts`: `npm test`
-- [ ] 3.3 Astro check and production build pass: `npx astro check && npm run build`
+- [x] 3.1 Lint passes: `npm run lint`
+- [x] 3.2 Unit tests pass, including `session.test.ts` and `service-unavailable.test.ts`: `npm test`
+- [x] 3.3 Astro check and production build pass: `npx astro check && npm run build`
 
 #### Manual
 
-- [ ] 3.4 Anonymous `/dashboard` still redirects (302) to `/auth/signin` with no log line, and a wrong-password sign-in still shows Supabase's message with no log line
-- [ ] 3.5 Outage drill with `SUPABASE_URL` pointed at `http://<project-ref>.localhost:9`: protected routes return the Polish 503 with one `auth.unavailable` line, `/` still renders, and the sign-in form shows the fixed unavailable message with one `auth.signin_unavailable` line
-- [ ] 3.6 Signing out still lands on `/` and `/dashboard` redirects afterwards
-- [ ] 3.7 Playwright seed spec still passes: `npx playwright test`
+- [x] 3.4 Anonymous `/dashboard` still redirects (302) to `/auth/signin` with no log line, and a wrong-password sign-in still shows Supabase's message with no log line
+- [x] 3.5 Outage drill with `SUPABASE_URL` pointed at `http://<project-ref>.localhost:9`: protected routes return the Polish 503 with one `auth.unavailable` line, `/` still renders, and the sign-in form shows the fixed unavailable message with one `auth.signin_unavailable` line
+- [x] 3.6 Signing out still lands on `/` and `/dashboard` redirects afterwards
+- [x] 3.7 Playwright seed spec still passes: `npx playwright test`

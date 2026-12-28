@@ -1,5 +1,8 @@
 import type { APIRoute } from "astro";
+import { logError } from "@/lib/log";
+import { UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
 import { createClient } from "@/lib/supabase";
+import { isUnavailable } from "@/lib/supabase-errors";
 
 export const POST: APIRoute = async (context) => {
   const form = await context.request.formData();
@@ -13,6 +16,10 @@ export const POST: APIRoute = async (context) => {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
+    if (isUnavailable(error)) {
+      logError("auth.signin_unavailable", { route: "/api/auth/signin" }, error);
+      return context.redirect(`/auth/signin?error=${encodeURIComponent(UNAVAILABLE_MESSAGE)}`);
+    }
     return context.redirect(`/auth/signin?error=${encodeURIComponent(error.message)}`);
   }
 

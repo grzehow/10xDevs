@@ -45,6 +45,7 @@ The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-H
 - Route protection is the `PROTECTED_ROUTES` array in `src/middleware.ts`; the resolved user arrives as `context.locals.user`.
 - Supabase migrations: `supabase/migrations/YYYYMMDDHHmmss_short_description.sql`. Always enable RLS, with granular per-operation, per-role policies.
 - User-facing copy is Polish — see `@src/lib/config-status.ts`.
+- Report failures through `@/lib/log` (`logError` / `logWarn`) and classify Supabase errors with `@/lib/supabase-errors`; never discard a Supabase `{ error }`; never log emails, ticket ids, file contents or weight values.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`). CI runs on push and PR to `master`.
 
 ## Tripwires
