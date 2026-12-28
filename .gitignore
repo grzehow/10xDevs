@@ -33,8 +33,13 @@ pwds.txt
 .claude/settings.local.json
 .claude/prompts/
 .claude/skills/
+.claude/.10x-cli-manifest.json
 *.bak
 .mcp.json
+
+# stryker temp files
+.stryker-tmp
+reports/
 
 # Playwright
 playwright/.auth/
