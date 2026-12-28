@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, test } from "node:test";
+import { describe, mock, test } from "node:test";
 import { MAX_BYTES, type Weights } from "./ranking.ts";
 import { rankUpload } from "./upload.ts";
 
@@ -82,9 +82,27 @@ void describe("rankUpload", () => {
     assert.equal(stub.calls, 1);
   });
 
-  void test("reports a weights failure when the loader throws", async () => {
-    const throwing = () => Promise.reject(new Error("network down"));
-    assert.deepEqual(await rankUpload(upload(csvFile("T1,major,2,5")), throwing), { ok: false, error: "weights" });
+  void test("reports a weights failure when the loader throws, and logs the cause", async () => {
+    const cause = new Error("network down");
+    const throwing = () => Promise.reject(cause);
+    const logged = mock.method(console, "error", () => undefined);
+    try {
+      assert.deepEqual(await rankUpload(upload(csvFile("T1,major,2,5")), throwing), { ok: false, error: "weights" });
+      assert.deepEqual(
+        logged.mock.calls.map((call) => call.arguments),
+        [
+          [
+            {
+              event: "upload.weights_load_threw",
+              route: "/dashboard",
+              error: { name: "Error", message: "network down", stack: cause.stack },
+            },
+          ],
+        ],
+      );
+    } finally {
+      logged.mock.restore();
+    }
   });
 
   void test("rejects a valid row followed by an invalid one", async () => {

@@ -1,3 +1,4 @@
+import { logError } from "./log.ts";
 import { MAX_BYTES, rankTickets, type RankedTicket, type Weights } from "./ranking.ts";
 
 export async function rankUpload(
@@ -18,7 +19,8 @@ export async function rankUpload(
   let weights: Weights | null;
   try {
     weights = await loadWeights();
-  } catch {
+  } catch (error) {
+    logError("upload.weights_load_threw", { route: "/dashboard" }, error);
     weights = null;
   }
   if (!weights) return { ok: false, error: "weights" };

@@ -1,8 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { createClient } from "@/lib/supabase";
-import { parseWeights } from "@/lib/ranking";
 import { rankUpload } from "@/lib/upload";
+import { readWeights } from "@/lib/weights-load";
 
 // TODO(S-03): one generic message for every bad-file case. Give missing column, empty cell,
 // wrong separator, unknown severity, duplicate id and size limit their own message (needs rankTickets to return a reason).
@@ -15,14 +15,14 @@ const scoreFormat = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 1, m
 const { role } = Astro.locals;
 const accountLabel = role === "admin" ? "Konto administracyjne" : "Konto operatorskie";
 
-async function loadWeights() {
-  const supabase = createClient(Astro.request.headers, Astro.cookies);
-  const result = supabase ? await supabase.from("scoring_weights").select("key, value") : null;
-  return result && !result.error ? parseWeights(result.data) : null;
+function loadWeights() {
+  return readWeights(createClient(Astro.request.headers, Astro.cookies), "/dashboard");
 }
 
 const outcome = Astro.request.method === "POST" ? await rankUpload(Astro.request, loadWeights) : null;
 const failed = outcome && !outcome.ok ? outcome.error : null;
+// A bad file is the user's mistake (200); unreadable weights are a server fault.
+if (failed === "weights") Astro.response.status = 503;
 const error = failed && (failed === "file" ? FILE_ERROR : WEIGHTS_ERROR);
 const ranked = outcome?.ok ? outcome : null;
 ---
