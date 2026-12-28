@@ -1,7 +1,7 @@
 ---
 change_id: observability-error-reporting
 title: Add a PII-free logging seam and stop discarding Supabase errors
-status: implementing
+status: implemented
 created: 2026-12-28
 updated: 2026-12-28
 archived_at: null

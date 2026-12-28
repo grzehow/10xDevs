@@ -300,13 +300,13 @@ None: no schema, data or environment variable changes. Rollback is a code revert
 
 #### Automated
 
-- [x] 3.1 Lint passes: `npm run lint`
-- [x] 3.2 Unit tests pass, including `session.test.ts` and `service-unavailable.test.ts`: `npm test`
-- [x] 3.3 Astro check and production build pass: `npx astro check && npm run build`
+- [x] 3.1 Lint passes: `npm run lint` — 519a301
+- [x] 3.2 Unit tests pass, including `session.test.ts` and `service-unavailable.test.ts`: `npm test` — 519a301
+- [x] 3.3 Astro check and production build pass: `npx astro check && npm run build` — 519a301
 
 #### Manual
 
-- [x] 3.4 Anonymous `/dashboard` still redirects (302) to `/auth/signin` with no log line, and a wrong-password sign-in still shows Supabase's message with no log line
-- [x] 3.5 Outage drill with `SUPABASE_URL` pointed at `http://<project-ref>.localhost:9`: protected routes return the Polish 503 with one `auth.unavailable` line, `/` still renders, and the sign-in form shows the fixed unavailable message with one `auth.signin_unavailable` line
-- [x] 3.6 Signing out still lands on `/` and `/dashboard` redirects afterwards
-- [x] 3.7 Playwright seed spec still passes: `npx playwright test`
+- [x] 3.4 Anonymous `/dashboard` still redirects (302) to `/auth/signin` with no log line, and a wrong-password sign-in still shows Supabase's message with no log line — 519a301
+- [x] 3.5 Outage drill with `SUPABASE_URL` pointed at `http://<project-ref>.localhost:9`: protected routes return the Polish 503 with one `auth.unavailable` line, `/` still renders, and the sign-in form shows the fixed unavailable message with one `auth.signin_unavailable` line — 519a301
+- [x] 3.6 Signing out still lands on `/` and `/dashboard` redirects afterwards — 519a301
+- [x] 3.7 Playwright seed spec still passes: `npx playwright test` — 519a301
