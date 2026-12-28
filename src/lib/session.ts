@@ -1,5 +1,5 @@
 import { logError, logWarn } from "./log.ts";
-import { isSessionMissing, isUnavailable } from "./supabase-errors.ts";
+import { isClientError, isSessionMissing, isUnavailable } from "./supabase-errors.ts";
 
 export type SessionRole = "operator" | "admin";
 
@@ -24,11 +24,6 @@ export type Session<U extends SessionUser> =
 
 const MAX_REASON_LENGTH = 32;
 
-const isClientError = (error: unknown) => {
-  const status = typeof error === "object" && error !== null ? (error as Record<string, unknown>).status : undefined;
-  return typeof status === "number" && status >= 400 && status < 500;
-};
-
 /**
  * Work out who the request belongs to. Tells an auth outage (`unavailable`, logged as `auth.unavailable`) apart from
  * a missing or stale session (`anonymous`, silent) and from a user without a known role (`role-rejected`, logged as
@@ -46,7 +41,7 @@ export async function resolveSession<U extends SessionUser>(supabase: SessionSou
       logError("auth.unavailable", {}, error);
       return { status: "unavailable" };
     }
-    // A 4xx from the auth server is a stale or invalid token: the visitor is simply signed out.
+    // A 4xx from the auth server (except 408/429) is a stale or invalid token: the visitor is simply signed out.
     if (isClientError(error)) return { status: "anonymous" };
     logWarn("auth.unexpected_error", {}, error);
     return { status: "anonymous" };

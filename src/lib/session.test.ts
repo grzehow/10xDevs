@@ -74,6 +74,32 @@ void describe("resolveSession", () => {
     assert.deepEqual([errors, warns], [[], []]);
   });
 
+  void test("treats the edges of the 4xx range (400, 499) as a signed-out visitor without logging", async () => {
+    for (const status of [400, 499]) {
+      const error = new FakeAuthError("rejected", "AuthApiError", status);
+      const { value, errors, warns } = await capture(() => resolveSession(client({ data: { user: null }, error })));
+      assert.deepEqual(value, { status: "anonymous" });
+      assert.deepEqual([errors, warns], [[], []]);
+    }
+  });
+
+  void test("warns on a 429 or 408 instead of treating it as a signed-out visitor", async () => {
+    for (const status of [429, 408]) {
+      const error = new FakeAuthError("slow down", "AuthApiError", status);
+      const { value, errors, warns } = await capture(() => resolveSession(client({ data: { user: null }, error })));
+      assert.deepEqual(value, { status: "anonymous" });
+      assert.deepEqual(errors, []);
+      assert.equal(warns.length, 1);
+      assert.equal((warns[0]?.[0] as { event: string }).event, "auth.unexpected_error");
+    }
+  });
+
+  void test("treats a 500 as unavailable, not as a client error", async () => {
+    const error = new FakeAuthError("boom", "AuthApiError", 500);
+    const { value } = await capture(() => resolveSession(client({ data: { user: null }, error })));
+    assert.deepEqual(value, { status: "unavailable" });
+  });
+
   void test("treats no user and no error as anonymous without logging", async () => {
     const { value, errors, warns } = await capture(() => resolveSession(client({ data: { user: null }, error: null })));
     assert.deepEqual(value, { status: "anonymous" });

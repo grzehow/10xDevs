@@ -94,7 +94,6 @@ void describe("rankUpload", () => {
           [
             {
               event: "upload.weights_load_threw",
-              route: "/dashboard",
               error: { name: "Error", message: "network down", stack: cause.stack },
             },
           ],

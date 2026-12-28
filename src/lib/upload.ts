@@ -20,7 +20,7 @@ export async function rankUpload(
   try {
     weights = await loadWeights();
   } catch (error) {
-    logError("upload.weights_load_threw", { route: "/dashboard" }, error);
+    logError("upload.weights_load_threw", {}, error);
     weights = null;
   }
   if (!weights) return { ok: false, error: "weights" };
