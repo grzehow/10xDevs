@@ -72,6 +72,24 @@ void describe("readWeights", () => {
     ]);
   });
 
+  void test("logs the HTTP status of a gateway error that carries only a message", async () => {
+    const error = { message: "<html>Bad Gateway</html>" };
+    const { value, errors } = await capture(() =>
+      readWeights(client({ data: null, error, status: 502 }).source, "/dashboard"),
+    );
+    assert.equal(value, null);
+    assert.deepEqual(errors, [
+      [
+        {
+          event: "weights.load_failed",
+          route: "/dashboard",
+          status: 502,
+          error: { name: "PostgrestError", message: "<html>Bad Gateway</html>" },
+        },
+      ],
+    ]);
+  });
+
   void test("logs the row count when the number of rows is wrong", async () => {
     const { value, errors } = await capture(() =>
       readWeights(client({ data: ROWS.slice(0, 5), error: null }).source, "/dashboard"),

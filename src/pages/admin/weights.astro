@@ -44,7 +44,7 @@ if (Astro.request.method === "POST") {
     if (result && !result.error) return Astro.redirect("/admin/weights?saved=1");
     logError(
       "weights.save_failed",
-      { route: "/admin/weights", role: Astro.locals.role ?? undefined },
+      { route: "/admin/weights", role: Astro.locals.role ?? undefined, status: result?.status },
       result?.error ?? new Error("no client"),
     );
     Astro.response.status = 500;

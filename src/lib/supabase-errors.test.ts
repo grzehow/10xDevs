@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { isSessionMissing, isUnavailable } from "./supabase-errors.ts";
+import { isClientError, isSessionMissing, isUnavailable } from "./supabase-errors.ts";
 
 const authError = (name: string, status: number | undefined, code?: string) => ({
   name,
@@ -54,6 +54,26 @@ void describe("isUnavailable", () => {
     assert.equal(isUnavailable(undefined), false);
     assert.equal(isUnavailable("TypeError: fetch failed"), false);
     assert.equal(isUnavailable(503), false);
+  });
+});
+
+void describe("isClientError", () => {
+  void test("is true across the 4xx range, edges included", () => {
+    for (const status of [400, 401, 403, 422, 499]) assert.equal(isClientError({ status }), true);
+  });
+
+  void test("is false for a timeout or a rate limit", () => {
+    assert.equal(isClientError({ status: 408 }), false);
+    assert.equal(isClientError({ status: 429 }), false);
+  });
+
+  void test("is false outside 4xx and for values that are not error objects", () => {
+    for (const status of [0, 200, 399, 500, 503]) assert.equal(isClientError({ status }), false);
+    assert.equal(isClientError({ status: "401" }), false);
+    assert.equal(isClientError({}), false);
+    assert.equal(isClientError(null), false);
+    assert.equal(isClientError(undefined), false);
+    assert.equal(isClientError(401), false);
   });
 });
 

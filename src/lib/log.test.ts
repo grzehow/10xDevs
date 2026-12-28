@@ -49,6 +49,16 @@ void describe("describeError", () => {
     });
   });
 
+  void test("treats a bare { message } gateway error as a code-less Postgrest error", () => {
+    assert.deepEqual(describeError({ message: "Bad Gateway" }), { name: "PostgrestError", message: "Bad Gateway" });
+  });
+
+  void test("cuts a long logged message to 200 characters", () => {
+    const message = describeError({ message: `<html>${"x".repeat(1000)}</html>` }).message ?? "";
+    assert.equal(message.length, 200);
+    assert.ok(message.startsWith("<html>xxx"));
+  });
+
   void test("describes an auth error by name, status and code", () => {
     const error = new FakeAuthError("Invalid login credentials for a@b.c", "AuthApiError", 400, "invalid_credentials");
     assert.deepEqual(describeError(error), { name: "AuthApiError", status: 400, code: "invalid_credentials" });

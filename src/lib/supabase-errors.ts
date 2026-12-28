@@ -12,6 +12,15 @@ export function isUnavailable(error: unknown): boolean {
   return field(error, "code") === "" && typeof message === "string" && NETWORK_MESSAGE.test(message);
 }
 
+/** 408 and 429 are 4xx but say nothing about the credentials: a timeout or a rate limit is not "signed out". */
+const TRANSIENT_CLIENT_STATUSES: readonly number[] = [408, 429];
+
+/** True for a 4xx that means the request itself was rejected (stale or invalid token), not a timeout or rate limit. */
+export function isClientError(error: unknown): boolean {
+  const status = field(error, "status");
+  return typeof status === "number" && status >= 400 && status < 500 && !TRANSIENT_CLIENT_STATUSES.includes(status);
+}
+
 /** True for the auth error returned when the request carries no (valid) session. */
 export function isSessionMissing(error: unknown): boolean {
   return field(error, "name") === "AuthSessionMissingError";
