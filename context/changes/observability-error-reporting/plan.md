@@ -274,27 +274,27 @@ None: no schema, data or environment variable changes. Rollback is a code revert
 
 #### Automated
 
-- [x] 1.1 Types and lint pass: `npx astro sync && npm run lint`
-- [x] 1.2 Unit tests pass, including the new `log.test.ts` and `supabase-errors.test.ts`: `npm test`
-- [x] 1.3 Astro type check passes: `npx astro check`
+- [x] 1.1 Types and lint pass: `npx astro sync && npm run lint` — 6c8be4b
+- [x] 1.2 Unit tests pass, including the new `log.test.ts` and `supabase-errors.test.ts`: `npm test` — 6c8be4b
+- [x] 1.3 Astro type check passes: `npx astro check` — 6c8be4b
 
 #### Manual
 
-- [x] 1.4 With `SUPABASE_URL` removed from `.dev.vars` and `npm run dev` running, the first request prints exactly one `supabase.client_unavailable` line and a second request prints none
+- [x] 1.4 With `SUPABASE_URL` removed from `.dev.vars` and `npm run dev` running, the first request prints exactly one `supabase.client_unavailable` line and a second request prints none — 6c8be4b
 
 ### Phase 2: Weights read path
 
 #### Automated
 
-- [ ] 2.1 Lint passes: `npm run lint`
-- [ ] 2.2 Unit tests pass, including `weights-load.test.ts` and the new `upload.test.ts` case: `npm test`
-- [ ] 2.3 Astro check and production build pass: `npx astro check && npm run build`
+- [x] 2.1 Lint passes: `npm run lint`
+- [x] 2.2 Unit tests pass, including `weights-load.test.ts` and the new `upload.test.ts` case: `npm test`
+- [x] 2.3 Astro check and production build pass: `npx astro check && npm run build`
 
 #### Manual
 
-- [ ] 2.4 Normal flow unchanged: a valid CSV renders the ranked list with HTTP 200 and a bad CSV shows the file error with HTTP 200
-- [ ] 2.5 With a temporarily wrong table name (not committed), `/dashboard` upload and `/admin/weights` return 503 with their messages and one `weights.load_failed` line with a PostgREST `code` is logged
-- [ ] 2.6 `npm run smoke` passes against the cloud Supabase project with unchanged expectations
+- [x] 2.4 Normal flow unchanged: a valid CSV renders the ranked list with HTTP 200 and a bad CSV shows the file error with HTTP 200
+- [x] 2.5 With a temporarily wrong table name (not committed), `/dashboard` upload and `/admin/weights` return 503 with their messages and one `weights.load_failed` line with a PostgREST `code` is logged
+- [x] 2.6 `npm run smoke` passes against the cloud Supabase project with unchanged expectations
 
 ### Phase 3: Auth path
 

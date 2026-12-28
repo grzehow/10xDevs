@@ -1,8 +1,10 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { createClient } from "@/lib/supabase";
-import { WEIGHT_KEYS, parseWeights, type WeightKey } from "@/lib/ranking";
+import { logError } from "@/lib/log";
+import { WEIGHT_KEYS, type WeightKey } from "@/lib/ranking";
 import { parseWeightsForm } from "@/lib/weights-form";
+import { readWeights } from "@/lib/weights-load";
 import { cn } from "@/lib/utils";
 
 const LOAD_ERROR = "Nie udało się wczytać wag reguły. Spróbuj ponownie za chwilę.";
@@ -40,9 +42,11 @@ if (Astro.request.method === "POST") {
         })
       : null;
     if (result && !result.error) return Astro.redirect("/admin/weights?saved=1");
-    // Log the error code only (never the message or the values); Workers observability collects it.
-    // eslint-disable-next-line no-console
-    console.error("update_scoring_weights failed:", result?.error.code ?? "no client");
+    logError(
+      "weights.save_failed",
+      { route: "/admin/weights", role: Astro.locals.role ?? undefined },
+      result?.error ?? new Error("no client"),
+    );
     Astro.response.status = 500;
     inputs = { ...v };
     formError = SAVE_ERROR;
@@ -54,8 +58,7 @@ if (Astro.request.method === "POST") {
 }
 
 if (!inputs) {
-  const result = supabase ? await supabase.from("scoring_weights").select("key, value") : null;
-  const weights = result && !result.error ? parseWeights(result.data) : null;
+  const weights = await readWeights(supabase, "/admin/weights");
   if (weights) {
     inputs = Object.fromEntries(WEIGHT_KEYS.map((key) => [key, numberFormat.format(weights[key])])) as Record<
       WeightKey,
@@ -63,6 +66,7 @@ if (!inputs) {
     >;
   } else {
     formError = LOAD_ERROR;
+    Astro.response.status = 503;
   }
 }
 
