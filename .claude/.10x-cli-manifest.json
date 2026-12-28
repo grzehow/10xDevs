@@ -2,8 +2,8 @@
   "package": "@przeprogramowani/10x-cli",
   "version": "1.22.0",
   "manifestVersion": 3,
-  "lastApplied": "2026-10-05T07:58:49.335Z",
-  "lessonId": "m2l5",
+  "lastApplied": "2026-12-28T14:09:16.381Z",
+  "lessonId": "m3l5",
   "course": "10xdevs4",
   "tool": "claude-code",
   "files": {
@@ -162,8 +162,8 @@
           "references/milestone-state.md"
         ],
         "contentHashes": {
-          "SKILL.md": "13bcf9574200b62da4ae38879b68e5c0555cd67bcafcb071fb98bb4c5c84b50e",
-          "references/milestone-state.md": "d9446372acbab5617de079c5ee1e1d4a17fb3329e7bcc1a0129d3ee894fe0a2b"
+          "SKILL.md": "09638102696eec66590719adc1b4a7bb5073d904d6fc2c2e08c7bff7537cde28",
+          "references/milestone-state.md": "b81b5f8178d71f63338e67a07e1fd1fa09036f25dbfc2a37e52fed6366a7039d"
         }
       },
       "10x-new": {
@@ -188,7 +188,7 @@
           "scripts/metadata-guard.test.mjs"
         ],
         "contentHashes": {
-          "SKILL.md": "5c82d6f4d96592539f1a561111726689c79ff8446ab27946dd957cc29645ccfe",
+          "SKILL.md": "3beb283496edbd10837366453cc92265831ba556e0e55a956c39f2dd056c57cc",
           "references/plan-persistence.md": "976983f7c60a04e35ee4fb2abf8583206e2afb59703a6829436933a24651e7af",
           "references/plan-templates.md": "6d2c6b4a4dd80b9d97f78996e12b85c0efa83361ee048fba5553cfdc4754ccb1",
           "references/progress-format.md": "01259753af620e2bfcaa04fb34d732d2efcb6fc172f8cf062f24870fe2248642",
@@ -215,7 +215,7 @@
           "references/progress-format.md"
         ],
         "contentHashes": {
-          "SKILL.md": "768542d65723d4ba13d7a94a3fb5dc277ff2545ca1f85503709c766ba40d6d2f",
+          "SKILL.md": "41d8b306118a7bdd8fbd53926dcb6554e1afb1f93bafeff16bee151fcd701c79",
           "references/implementation-discipline.md": "c31109ad88464d8819aa36b226ddfc42aa3028247115fbdaad1144ab94dc3018",
           "references/progress-format.md": "01259753af620e2bfcaa04fb34d732d2efcb6fc172f8cf062f24870fe2248642"
         }
@@ -226,8 +226,8 @@
           "references/archive-sha.md"
         ],
         "contentHashes": {
-          "SKILL.md": "94be76b1139498bbd70566c4c7677904246fe95c7c539ba5d2f89624bc476fbe",
-          "references/archive-sha.md": "3f0f6bb319b1521fbe735ca84b1241b57e89074e93f35bbd77539bb0c31a8ca2"
+          "SKILL.md": "3b810375cf589f7e6f301d0555a7603de9cc9c3e3fc7d1b81ac41d1ff37571e8",
+          "references/archive-sha.md": "771b29797985b826d78e379bf9c8a5e33b860d5ea356567e8e86e0a04c37352b"
         }
       },
       "10x-status": {
@@ -248,6 +248,14 @@
         "contentHashes": {
           "SKILL.md": "c56679dbdfb771743030de19ec2a4c75b4df3fcb77f5d1d2133a79921c6fc50f",
           "references/progress-format.md": "01259753af620e2bfcaa04fb34d732d2efcb6fc172f8cf062f24870fe2248642"
+        }
+      },
+      "10x-new-plan": {
+        "files": [
+          "SKILL.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "a715f7d3cbf16cdece233d4ed526ddcc795280ccd7c25d0506413a6aa1d9c1d8"
         }
       },
       "10x-frame": {
@@ -282,8 +290,110 @@
           "references/ui-quality-checklist.md"
         ],
         "contentHashes": {
-          "SKILL.md": "27b5ece1c54e63837b0072ba88dcbd07e39dc2ea02e58b8d0c7798b52e2c6899",
+          "SKILL.md": "537f9d258fbf28673e4a41963dde6f5f3ea858a615854369ae4ae73acbf87dfd",
           "references/ui-quality-checklist.md": "de2f830b52f5de2bd480f6b283cb23598190958c9b8f868b0322494188b7e0e4"
+        }
+      },
+      "10x-test-plan": {
+        "files": [
+          "SKILL.md",
+          "references/test-plan-schema.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "d0b015d0e84d67b5a662805dd47b6b68c1275dbd958a98393619d79bbe0e8fcf",
+          "references/test-plan-schema.md": "4969dc97be7cb32abd9789e3ff1e3d0e4b95e1180d23dd0a656031591eb421a3"
+        }
+      },
+      "10x-new-research": {
+        "files": [
+          "SKILL.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "cf5d9ab2dab93d0a8d81b763df0f41f1c82e582216495dd45db54fc78b2360e0"
+        }
+      },
+      "10x-tdd": {
+        "files": [
+          "SKILL.md",
+          "references/progress-format.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "6d2358ac9ccf8a75a5449b808f3e4657342114e3fbcafc9bb09c43e978a635ab",
+          "references/progress-format.md": "01259753af620e2bfcaa04fb34d732d2efcb6fc172f8cf062f24870fe2248642"
+        }
+      },
+      "10x-configure-hook": {
+        "files": [
+          "SKILL.md",
+          "references/anthropic.md",
+          "references/codex.md",
+          "references/copilot.md",
+          "references/cursor.md",
+          "references/other-harnesses.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "a9da512b11c8866a880073b3a98d66595f85ca8d5a793fe4d99ba3f43fed37a8",
+          "references/anthropic.md": "ea76ece725fa417e4763229e999395fe359cb58dcc54938bfe32e051163b3da8",
+          "references/codex.md": "fc7392fdf85555dc452ad4f7a39d5cd3cc17ef5bc25122d5e6b9025da7d35203",
+          "references/copilot.md": "a0a96a5ac439a603c9d588a86a18f19d67ba5f1413935d8f3e01fe18b42c855b",
+          "references/cursor.md": "5341f03e519d47ba4e77abb7f68ebca3036831598663a18191db432d4183d6cd",
+          "references/other-harnesses.md": "c39031aeee63c79c82c17ae9c753862f5179aec358154abf1d6fccd0ce382256"
+        }
+      },
+      "10x-e2e-setup": {
+        "files": [
+          "SKILL.md",
+          "references/e2e-quality-rules.md",
+          "references/playwright-setup-templates.md",
+          "references/seed-test-pattern.md",
+          "references/test-stack-e2e-schema.md",
+          "references/tool-wiring.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "98d89f3a0a2a4d991e8f25d6bd89c577a6ca5ebf05f2369bc0017160530366bd",
+          "references/e2e-quality-rules.md": "443c864e6844729666e179e26f6cfcbc872898442f7f2c1d8d153be7bd08bef6",
+          "references/playwright-setup-templates.md": "540ebd787ced29287a7b9bc44ec0a91292b3418de8c61f2529343e9bd5131d85",
+          "references/seed-test-pattern.md": "775ef3244f7694739b6cbacd84ee79e6060f42af9abe61b8c59e8f94893a272c",
+          "references/test-stack-e2e-schema.md": "7dd4d280abd0885f3506616869c9872c40d9a469876a4efa4eb6c263e367202c",
+          "references/tool-wiring.md": "691d0bf3c4f4a57839735c2d590b4a18fc5a544e38d8f3b17d806e7904e5074b"
+        }
+      },
+      "10x-e2e": {
+        "files": [
+          "SKILL.md",
+          "references/browser-driven-generation.md",
+          "references/e2e-anti-patterns.md",
+          "references/e2e-prompt-template.md",
+          "references/e2e-quality-rules.md",
+          "references/mocking-external-apis.md",
+          "references/seed-test-pattern.md"
+        ],
+        "contentHashes": {
+          "SKILL.md": "84bdf1bfa464b260621ba37946f88ab8ba8c623a3ccf56acd986d28d8204c064",
+          "references/browser-driven-generation.md": "c03cef5ae46ac14cbccf80c7f10a6b25d6cb52fbe7b4ac1df4ce91ef3a2b4f48",
+          "references/e2e-anti-patterns.md": "35548f80f84959ac8d6fa7a51c5fda5df02db10bbab44d32a0ae5732938fd2ae",
+          "references/e2e-prompt-template.md": "c99ac29b16e08e5ba98474317f49767b253402b3bf31a0793df5688df95a8778",
+          "references/e2e-quality-rules.md": "443c864e6844729666e179e26f6cfcbc872898442f7f2c1d8d153be7bd08bef6",
+          "references/mocking-external-apis.md": "9556f4e8dca141bf43eed56a3a86d813785043f383e94377396c227ac894b2cb",
+          "references/seed-test-pattern.md": "775ef3244f7694739b6cbacd84ee79e6060f42af9abe61b8c59e8f94893a272c"
+        }
+      },
+      "10x-observability-audit": {
+        "files": [
+          "SKILL.md",
+          "references/auditor-briefs.md",
+          "references/gap-taxonomy.md",
+          "references/report-template.md",
+          "references/runtime-probes.md",
+          "scripts/fake-ingest.mjs"
+        ],
+        "contentHashes": {
+          "SKILL.md": "14b782a9e350f5d808ed1294881e3e82724f4a8e920164ea240c131b84310bf5",
+          "references/auditor-briefs.md": "23d911f864d5d332567dd9eb5d1620032687f5f8f113504f57023b15e14349c7",
+          "references/gap-taxonomy.md": "53a93cc35b379e715c30ac2a3259557ec3de1db6ed7f0943f036389f94f33e2a",
+          "references/report-template.md": "62b899ba58760e8d4b00137db891df3db6ece79708df920569dbbd1f7cc082c5",
+          "references/runtime-probes.md": "5b2b2784874f1de693b41d312a01d519bc31b0e5632b6a3b9f5c7d771e76a1e1",
+          "scripts/fake-ingest.mjs": "ad5877bb0924a1faa42b5d186d05b314ed899fc973de422f200074237510bc12"
         }
       }
     },
@@ -292,7 +402,8 @@
       "m1l5-1-plan-integration.md",
       "m1l5-2-constrain-approach.md",
       "m1l5-3-extend-prerequisites.md",
-      "m1l5-4-store-plan.md"
+      "m1l5-4-store-plan.md",
+      "m3l2-ad-hoc-testing.md"
     ],
     "configs": [],
     "promptHashes": {
@@ -300,7 +411,8 @@
       "m1l5-1-plan-integration.md": "153e2dbc3d03c07e0e03776e3295fdeafc2b395e57454029f9403ff6ea29f606",
       "m1l5-2-constrain-approach.md": "1d2477cdc3c2a867a4bf79d3d1ba1151f0468875237f2322126b26e5d506c505",
       "m1l5-3-extend-prerequisites.md": "3418ae7c2ffc10f9cce9ad23b48b845033b57793fc2816df66c6deb8b6eae867",
-      "m1l5-4-store-plan.md": "0f72fd90618f05bd8f6784825d217e128fa3148def28024995f1ad1026b34f48"
+      "m1l5-4-store-plan.md": "0f72fd90618f05bd8f6784825d217e128fa3148def28024995f1ad1026b34f48",
+      "m3l2-ad-hoc-testing.md": "6a4509b6b90d3ea9229d19dbec77aea0c6812d0d706144006f9465e195f5387f"
     },
     "configHashes": {}
   },
@@ -347,7 +459,7 @@
       "installedManifestHash": "b6bb453e3356ab8804d39712908ca55c920ba8221c1e64041976d19f1ef57832"
     },
     "m1l2": {
-      "appliedAt": "2026-10-02T11:54:14.019Z",
+      "appliedAt": "2026-10-26T13:11:41.382Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -401,18 +513,18 @@
         "skill-explainer.md"
       ],
       "configs": [],
-      "catalogContentHash": "5ac9b3efdef5a70a151bf911c0974c45367f96fa55273a6c649dc93e43b4e860",
+      "catalogContentHash": "5ac7eed9c6f76052ffc65f4dc318342eeabe43d0979c6cb91209f92be9d8f876",
       "representation": {
         "lang": "en",
         "tool": "claude-code",
         "courseRules": false,
         "rules": false
       },
-      "installedReleaseId": "r-783e0132cf5d857ee6491b95fe53ab046ff38c1fe5947873d3368f2b4e30b2c0",
-      "installedManifestHash": "e0f5d9bede35977ca8398bc0305a85c33aa00bb004cbca041f2de6ad18b4d435"
+      "installedReleaseId": "r-5a881691e49bc76caa8246859885fd0f6213df0a3841d25e221fa9294a2b4673",
+      "installedManifestHash": "11d85eaf9ca2fe01249cc24a43f5b6aca196b16fb79576a3d3a29bc08ba9863d"
     },
     "m1l3": {
-      "appliedAt": "2026-10-01T11:36:23.172Z",
+      "appliedAt": "2026-10-26T13:12:13.371Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -484,18 +596,18 @@
         "skill-explainer.md"
       ],
       "configs": [],
-      "catalogContentHash": "35ab4953a932c26a96c0ab7a8c4d137edbd9290f3a551ff511fb1bf4ce909fe7",
+      "catalogContentHash": "e08f967c47fd5d76bdf3288cdcca43d326a59a0a6808151a0aac5b5b6b2d460e",
       "representation": {
         "lang": "en",
         "tool": "claude-code",
         "courseRules": false,
         "rules": false
       },
-      "installedReleaseId": "r-d1f9bce872e7d91757645310e888811d078b3fea9992467260294498106ccf12",
-      "installedManifestHash": "b6bb453e3356ab8804d39712908ca55c920ba8221c1e64041976d19f1ef57832"
+      "installedReleaseId": "r-5a881691e49bc76caa8246859885fd0f6213df0a3841d25e221fa9294a2b4673",
+      "installedManifestHash": "11d85eaf9ca2fe01249cc24a43f5b6aca196b16fb79576a3d3a29bc08ba9863d"
     },
     "m1l4": {
-      "appliedAt": "2026-09-24T08:17:57.642Z",
+      "appliedAt": "2026-10-26T13:12:14.043Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -581,10 +693,19 @@
       "prompts": [
         "skill-explainer.md"
       ],
-      "configs": []
+      "configs": [],
+      "catalogContentHash": "728a619b6f455ce79a6b09ba12f7a9a88cd6a721edbc07c707e43e588eff786b",
+      "representation": {
+        "lang": "en",
+        "tool": "claude-code",
+        "courseRules": false,
+        "rules": false
+      },
+      "installedReleaseId": "r-5a881691e49bc76caa8246859885fd0f6213df0a3841d25e221fa9294a2b4673",
+      "installedManifestHash": "11d85eaf9ca2fe01249cc24a43f5b6aca196b16fb79576a3d3a29bc08ba9863d"
     },
     "m1l5": {
-      "appliedAt": "2026-10-01T11:36:24.893Z",
+      "appliedAt": "2026-10-26T13:12:14.711Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -681,18 +802,18 @@
         "m1l5-4-store-plan.md"
       ],
       "configs": [],
-      "catalogContentHash": "9e1b37c83670dbc6b85381fe41b89ac4fe7d54eca49288f908ef88686c090d6a",
+      "catalogContentHash": "404206912a1a333cc4f2d973aff105eca9614c4213d7dc292ff45e7240676ed2",
       "representation": {
         "lang": "en",
         "tool": "claude-code",
         "courseRules": false,
         "rules": false
       },
-      "installedReleaseId": "r-d1f9bce872e7d91757645310e888811d078b3fea9992467260294498106ccf12",
-      "installedManifestHash": "b6bb453e3356ab8804d39712908ca55c920ba8221c1e64041976d19f1ef57832"
+      "installedReleaseId": "r-5a881691e49bc76caa8246859885fd0f6213df0a3841d25e221fa9294a2b4673",
+      "installedManifestHash": "11d85eaf9ca2fe01249cc24a43f5b6aca196b16fb79576a3d3a29bc08ba9863d"
     },
     "m2l1": {
-      "appliedAt": "2026-10-02T11:54:16.238Z",
+      "appliedAt": "2026-10-26T13:11:44.391Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -795,15 +916,15 @@
         "m1l5-4-store-plan.md"
       ],
       "configs": [],
-      "catalogContentHash": "f8d7360dccc4e09aa02761a70c89f93924eca637f89a3639cdc284c4ce2febed",
+      "catalogContentHash": "fd0403473ef86f8735a24b3b9e1e7e7192e6779d7d5dedc360b944d61f0434ee",
       "representation": {
         "lang": "en",
         "tool": "claude-code",
         "courseRules": false,
         "rules": false
       },
-      "installedReleaseId": "r-783e0132cf5d857ee6491b95fe53ab046ff38c1fe5947873d3368f2b4e30b2c0",
-      "installedManifestHash": "e0f5d9bede35977ca8398bc0305a85c33aa00bb004cbca041f2de6ad18b4d435"
+      "installedReleaseId": "r-5a881691e49bc76caa8246859885fd0f6213df0a3841d25e221fa9294a2b4673",
+      "installedManifestHash": "11d85eaf9ca2fe01249cc24a43f5b6aca196b16fb79576a3d3a29bc08ba9863d"
     },
     "m2l2": {
       "appliedAt": "2026-09-28T14:23:11.641Z",
@@ -954,7 +1075,7 @@
       "configs": []
     },
     "m2l3": {
-      "appliedAt": "2026-10-01T11:36:26.966Z",
+      "appliedAt": "2026-10-26T13:12:16.169Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -1010,11 +1131,106 @@
             "references/handoff-consumer.md",
             "references/post-scaffold-verification.md",
             "references/pre-scaffold-verification.md",
-            "references/refusal-protocol.md"
+            "references/refusal-protocol.md",
+            "references/scaffold-merge.md",
+            "references/verification-log-schema.md"
+          ]
+        },
+        "10x-health-check": {
+          "files": [
+            "SKILL.md",
+            "references/health-check-schema.md"
+          ]
+        },
+        "10x-agents-md": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-rule-review": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-lesson": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-infra-research": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md"
+          ]
+        },
+        "10x-roadmap": {
+          "files": [
+            "SKILL.md",
+            "references/milestone-state.md"
+          ]
+        },
+        "10x-new": {
+          "files": [
+            "SKILL.md",
+            "references/change-md.md"
+          ]
+        },
+        "10x-plan": {
+          "files": [
+            "SKILL.md",
+            "references/plan-persistence.md",
+            "references/plan-templates.md",
+            "references/progress-format.md",
+            "references/question-examples.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/metadata-guard.test.mjs"
+          ]
+        },
+        "10x-plan-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-implement": {
+          "files": [
+            "SKILL.md",
+            "references/implementation-discipline.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-archive": {
+          "files": [
+            "SKILL.md",
+            "references/archive-sha.md"
+          ]
+        },
+        "10x-status": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-impl-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-new-plan": {
+          "files": [
+            "SKILL.md"
           ]
         }
       },
-      "prompts": [],
+      "prompts": [
+        "skill-explainer.md",
+        "m1l5-1-plan-integration.md",
+        "m1l5-2-constrain-approach.md",
+        "m1l5-3-extend-prerequisites.md",
+        "m1l5-4-store-plan.md"
+      ],
       "configs": []
     },
     "m2l4": {
@@ -1088,6 +1304,89 @@
         "10x-agents-md": {
           "files": [
             "SKILL.md"
+          ]
+        },
+        "10x-rule-review": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-lesson": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-infra-research": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md"
+          ]
+        },
+        "10x-roadmap": {
+          "files": [
+            "SKILL.md",
+            "references/milestone-state.md"
+          ]
+        },
+        "10x-new": {
+          "files": [
+            "SKILL.md",
+            "references/change-md.md"
+          ]
+        },
+        "10x-plan": {
+          "files": [
+            "SKILL.md",
+            "references/plan-persistence.md",
+            "references/plan-templates.md",
+            "references/progress-format.md",
+            "references/question-examples.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/metadata-guard.test.mjs"
+          ]
+        },
+        "10x-plan-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-implement": {
+          "files": [
+            "SKILL.md",
+            "references/implementation-discipline.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-archive": {
+          "files": [
+            "SKILL.md",
+            "references/archive-sha.md"
+          ]
+        },
+        "10x-status": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-impl-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-frame": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-research": {
+          "files": [
+            "SKILL.md",
+            "references/research-document.md",
+            "references/task-orchestration.md"
           ]
         }
       },
@@ -1267,170 +1566,10 @@
         "m1l5-3-extend-prerequisites.md",
         "m1l5-4-store-plan.md"
       ],
-      "configs": [],
-      "representation": {
-        "lang": "en",
-        "tool": "claude-code",
-        "courseRules": false,
-        "rules": false
-      },
-      "installedReleaseId": "r-0adc5fdd8f2e88eba1001df705a525fe929e4c7e2e047e80f24bb4f647873ae8",
-      "installedManifestHash": "103cc89674813ebf220977e281d7bc3d66b1d24f2691a87ed17820ac91416a2f"
+      "configs": []
     },
     "m2l6": {
       "appliedAt": "2026-10-01T11:36:29.485Z",
-      "skills": {
-        "10x-idea-check": {
-          "files": [
-            "SKILL.md",
-            "references/10xdevs-4-certification.md",
-            "references/10xdevs-4-dates.md",
-            "references/assessment-guide.md",
-            "references/examples.md"
-          ]
-        },
-        "10x-init": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-shape": {
-          "files": [
-            "SKILL.md",
-            "references/prd-schema.md"
-          ]
-        },
-        "10x-prd": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-tech-stack-selector": {
-          "files": [
-            "SKILL.md",
-            "references/agent-friendly-criteria.md",
-            "references/decision-flow.md",
-            "references/eval-cases.md",
-            "references/handoff-schema.md",
-            "references/residual-interview.md",
-            "references/starter-registry.yaml"
-          ]
-        },
-        "10x-stack-assess": {
-          "files": [
-            "SKILL.md",
-            "references/agent-friendly-criteria.md",
-            "references/decision-flow.md",
-            "references/eval-cases.md",
-            "references/handoff-schema.md",
-            "references/residual-interview.md",
-            "references/starter-registry.yaml"
-          ]
-        },
-        "10x-bootstrapper": {
-          "files": [
-            "SKILL.md"
-          ]
-        }
-      },
-      "prompts": [],
-      "configs": []
-    },
-    "m3l1": {
-      "appliedAt": "2026-10-01T11:36:30.276Z",
-      "skills": {
-        "10x-idea-check": {
-          "files": [
-            "SKILL.md",
-            "references/10xdevs-4-certification.md",
-            "references/10xdevs-4-dates.md",
-            "references/assessment-guide.md",
-            "references/examples.md"
-          ]
-        },
-        "10x-init": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-shape": {
-          "files": [
-            "SKILL.md",
-            "references/prd-schema.md"
-          ]
-        },
-        "10x-prd": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-tech-stack-selector": {
-          "files": [
-            "SKILL.md",
-            "references/agent-friendly-criteria.md",
-            "references/decision-flow.md",
-            "references/eval-cases.md",
-            "references/handoff-schema.md",
-            "references/residual-interview.md",
-            "references/starter-registry.yaml"
-          ]
-        },
-        "10x-stack-assess": {
-          "files": [
-            "SKILL.md",
-            "references/agent-friendly-criteria.md",
-            "references/decision-flow.md",
-            "references/eval-cases.md",
-            "references/handoff-schema.md",
-            "references/residual-interview.md",
-            "references/starter-registry.yaml"
-          ]
-        },
-        "10x-bootstrapper": {
-          "files": [
-            "SKILL.md",
-            "references/bootstrapper-config.yaml",
-            "references/handoff-consumer.md",
-            "references/post-scaffold-verification.md",
-            "references/pre-scaffold-verification.md",
-            "references/refusal-protocol.md",
-            "references/scaffold-merge.md",
-            "references/verification-log-schema.md"
-          ]
-        },
-        "10x-health-check": {
-          "files": [
-            "SKILL.md",
-            "references/health-check-schema.md"
-          ]
-        },
-        "10x-agents-md": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-rule-review": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-lesson": {
-          "files": [
-            "SKILL.md"
-          ]
-        },
-        "10x-infra-research": {
-          "files": [
-            "SKILL.md",
-            "references/agent-friendly-criteria.md"
-          ]
-        }
-      },
-      "prompts": [],
-      "configs": []
-    },
-    "m3l2": {
-      "appliedAt": "2026-10-01T11:36:31.012Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -1544,11 +1683,431 @@
         },
         "10x-plan-review": {
           "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-implement": {
+          "files": [
+            "SKILL.md",
+            "references/implementation-discipline.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-archive": {
+          "files": [
+            "SKILL.md",
+            "references/archive-sha.md"
+          ]
+        },
+        "10x-status": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-new-plan": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-impl-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-frame": {
+          "files": [
             "SKILL.md"
           ]
         }
       },
       "prompts": [],
+      "configs": []
+    },
+    "m3l1": {
+      "appliedAt": "2026-10-06T12:01:33.930Z",
+      "skills": {
+        "10x-idea-check": {
+          "files": [
+            "SKILL.md",
+            "references/10xdevs-4-certification.md",
+            "references/10xdevs-4-dates.md",
+            "references/assessment-guide.md",
+            "references/examples.md"
+          ]
+        },
+        "10x-init": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-shape": {
+          "files": [
+            "SKILL.md",
+            "references/prd-schema.md"
+          ]
+        },
+        "10x-prd": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-tech-stack-selector": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md",
+            "references/decision-flow.md",
+            "references/eval-cases.md",
+            "references/handoff-schema.md",
+            "references/residual-interview.md",
+            "references/starter-registry.yaml"
+          ]
+        },
+        "10x-stack-assess": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md",
+            "references/decision-flow.md",
+            "references/eval-cases.md",
+            "references/handoff-schema.md",
+            "references/residual-interview.md",
+            "references/starter-registry.yaml"
+          ]
+        },
+        "10x-bootstrapper": {
+          "files": [
+            "SKILL.md",
+            "references/bootstrapper-config.yaml",
+            "references/handoff-consumer.md",
+            "references/post-scaffold-verification.md",
+            "references/pre-scaffold-verification.md",
+            "references/refusal-protocol.md",
+            "references/scaffold-merge.md",
+            "references/verification-log-schema.md"
+          ]
+        },
+        "10x-health-check": {
+          "files": [
+            "SKILL.md",
+            "references/health-check-schema.md"
+          ]
+        },
+        "10x-agents-md": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-rule-review": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-lesson": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-infra-research": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md"
+          ]
+        },
+        "10x-roadmap": {
+          "files": [
+            "SKILL.md",
+            "references/milestone-state.md"
+          ]
+        },
+        "10x-new": {
+          "files": [
+            "SKILL.md",
+            "references/change-md.md"
+          ]
+        },
+        "10x-plan": {
+          "files": [
+            "SKILL.md",
+            "references/plan-persistence.md",
+            "references/plan-templates.md",
+            "references/progress-format.md",
+            "references/question-examples.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/metadata-guard.test.mjs"
+          ]
+        },
+        "10x-plan-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-implement": {
+          "files": [
+            "SKILL.md",
+            "references/implementation-discipline.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-archive": {
+          "files": [
+            "SKILL.md",
+            "references/archive-sha.md"
+          ]
+        },
+        "10x-status": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-impl-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-frame": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-research": {
+          "files": [
+            "SKILL.md",
+            "references/research-document.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/prose-json-check.mjs",
+            "scripts/prose-json-check.test.mjs"
+          ]
+        },
+        "10x-ui": {
+          "files": [
+            "SKILL.md",
+            "references/ui-quality-checklist.md"
+          ]
+        },
+        "10x-test-plan": {
+          "files": [
+            "SKILL.md",
+            "references/test-plan-schema.md"
+          ]
+        },
+        "10x-new-plan": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-new-research": {
+          "files": [
+            "SKILL.md"
+          ]
+        }
+      },
+      "prompts": [
+        "skill-explainer.md",
+        "m1l5-1-plan-integration.md",
+        "m1l5-2-constrain-approach.md",
+        "m1l5-3-extend-prerequisites.md",
+        "m1l5-4-store-plan.md"
+      ],
+      "configs": []
+    },
+    "m3l2": {
+      "appliedAt": "2026-10-26T13:12:19.752Z",
+      "skills": {
+        "10x-idea-check": {
+          "files": [
+            "SKILL.md",
+            "references/10xdevs-4-certification.md",
+            "references/10xdevs-4-dates.md",
+            "references/assessment-guide.md",
+            "references/examples.md"
+          ]
+        },
+        "10x-init": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-shape": {
+          "files": [
+            "SKILL.md",
+            "references/prd-schema.md"
+          ]
+        },
+        "10x-prd": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-tech-stack-selector": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md",
+            "references/decision-flow.md",
+            "references/eval-cases.md",
+            "references/handoff-schema.md",
+            "references/residual-interview.md",
+            "references/starter-registry.yaml"
+          ]
+        },
+        "10x-stack-assess": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md",
+            "references/decision-flow.md",
+            "references/eval-cases.md",
+            "references/handoff-schema.md",
+            "references/residual-interview.md",
+            "references/starter-registry.yaml"
+          ]
+        },
+        "10x-bootstrapper": {
+          "files": [
+            "SKILL.md",
+            "references/bootstrapper-config.yaml",
+            "references/handoff-consumer.md",
+            "references/post-scaffold-verification.md",
+            "references/pre-scaffold-verification.md",
+            "references/refusal-protocol.md",
+            "references/scaffold-merge.md",
+            "references/verification-log-schema.md"
+          ]
+        },
+        "10x-health-check": {
+          "files": [
+            "SKILL.md",
+            "references/health-check-schema.md"
+          ]
+        },
+        "10x-agents-md": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-rule-review": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-lesson": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-infra-research": {
+          "files": [
+            "SKILL.md",
+            "references/agent-friendly-criteria.md"
+          ]
+        },
+        "10x-roadmap": {
+          "files": [
+            "SKILL.md",
+            "references/milestone-state.md"
+          ]
+        },
+        "10x-new": {
+          "files": [
+            "SKILL.md",
+            "references/change-md.md"
+          ]
+        },
+        "10x-plan": {
+          "files": [
+            "SKILL.md",
+            "references/plan-persistence.md",
+            "references/plan-templates.md",
+            "references/progress-format.md",
+            "references/question-examples.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/metadata-guard.test.mjs"
+          ]
+        },
+        "10x-plan-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-implement": {
+          "files": [
+            "SKILL.md",
+            "references/implementation-discipline.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-archive": {
+          "files": [
+            "SKILL.md",
+            "references/archive-sha.md"
+          ]
+        },
+        "10x-status": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-impl-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-frame": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-research": {
+          "files": [
+            "SKILL.md",
+            "references/research-document.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/prose-json-check.mjs",
+            "scripts/prose-json-check.test.mjs"
+          ]
+        },
+        "10x-ui": {
+          "files": [
+            "SKILL.md",
+            "references/ui-quality-checklist.md"
+          ]
+        },
+        "10x-test-plan": {
+          "files": [
+            "SKILL.md",
+            "references/test-plan-schema.md"
+          ]
+        },
+        "10x-tdd": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-new-plan": {
+          "files": [
+            "SKILL.md"
+          ]
+        }
+      },
+      "prompts": [
+        "skill-explainer.md",
+        "m1l5-1-plan-integration.md",
+        "m1l5-2-constrain-approach.md",
+        "m1l5-3-extend-prerequisites.md",
+        "m1l5-4-store-plan.md",
+        "m3l2-ad-hoc-testing.md"
+      ],
       "configs": []
     },
     "m3l3": {
@@ -1713,7 +2272,7 @@
       "configs": []
     },
     "m3l4": {
-      "appliedAt": "2026-10-01T11:36:32.779Z",
+      "appliedAt": "2026-12-22T10:49:53.876Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -1812,13 +2371,146 @@
             "SKILL.md",
             "references/change-md.md"
           ]
+        },
+        "10x-plan": {
+          "files": [
+            "SKILL.md",
+            "references/plan-persistence.md",
+            "references/plan-templates.md",
+            "references/progress-format.md",
+            "references/question-examples.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/metadata-guard.test.mjs"
+          ]
+        },
+        "10x-plan-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-implement": {
+          "files": [
+            "SKILL.md",
+            "references/implementation-discipline.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-archive": {
+          "files": [
+            "SKILL.md",
+            "references/archive-sha.md"
+          ]
+        },
+        "10x-status": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-new-plan": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-impl-review": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-frame": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-research": {
+          "files": [
+            "SKILL.md",
+            "references/research-document.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/prose-json-check.mjs",
+            "scripts/prose-json-check.test.mjs"
+          ]
+        },
+        "10x-new-research": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-ui": {
+          "files": [
+            "SKILL.md",
+            "references/ui-quality-checklist.md"
+          ]
+        },
+        "10x-test-plan": {
+          "files": [
+            "SKILL.md",
+            "references/test-plan-schema.md"
+          ]
+        },
+        "10x-tdd": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-configure-hook": {
+          "files": [
+            "SKILL.md",
+            "references/anthropic.md",
+            "references/codex.md",
+            "references/copilot.md",
+            "references/cursor.md",
+            "references/other-harnesses.md"
+          ]
+        },
+        "10x-e2e-setup": {
+          "files": [
+            "SKILL.md",
+            "references/e2e-quality-rules.md",
+            "references/playwright-setup-templates.md",
+            "references/seed-test-pattern.md",
+            "references/test-stack-e2e-schema.md",
+            "references/tool-wiring.md"
+          ]
+        },
+        "10x-e2e": {
+          "files": [
+            "SKILL.md",
+            "references/browser-driven-generation.md",
+            "references/e2e-anti-patterns.md",
+            "references/e2e-prompt-template.md",
+            "references/e2e-quality-rules.md",
+            "references/mocking-external-apis.md",
+            "references/seed-test-pattern.md"
+          ]
         }
       },
-      "prompts": [],
-      "configs": []
+      "prompts": [
+        "skill-explainer.md",
+        "m1l5-1-plan-integration.md",
+        "m1l5-2-constrain-approach.md",
+        "m1l5-3-extend-prerequisites.md",
+        "m1l5-4-store-plan.md",
+        "m3l2-ad-hoc-testing.md"
+      ],
+      "configs": [],
+      "catalogContentHash": "f21991ac11111463be7bb504a6e8569b53cefc278e48c75d64bcea44ec50f59a",
+      "representation": {
+        "lang": "en",
+        "tool": "claude-code",
+        "courseRules": false,
+        "rules": false
+      },
+      "installedReleaseId": "r-75b2f5248dc4fb09c82cf0d917b335627abacf5796ae27cc42667af18fe5b346",
+      "installedManifestHash": "e3a109d71a1e07423e6285992a83f4555bcbaab925ad85ea3e3b759132f19afb"
     },
     "m3l5": {
-      "appliedAt": "2026-10-01T11:36:33.691Z",
+      "appliedAt": "2026-12-28T14:09:16.381Z",
       "skills": {
         "10x-idea-check": {
           "files": [
@@ -1957,12 +2649,116 @@
         },
         "10x-impl-review": {
           "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-new-plan": {
+          "files": [
             "SKILL.md"
+          ]
+        },
+        "10x-frame": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-research": {
+          "files": [
+            "SKILL.md",
+            "references/research-document.md",
+            "references/task-orchestration.md",
+            "scripts/metadata-guard.mjs",
+            "scripts/prose-json-check.mjs",
+            "scripts/prose-json-check.test.mjs"
+          ]
+        },
+        "10x-new-research": {
+          "files": [
+            "SKILL.md"
+          ]
+        },
+        "10x-ui": {
+          "files": [
+            "SKILL.md",
+            "references/ui-quality-checklist.md"
+          ]
+        },
+        "10x-test-plan": {
+          "files": [
+            "SKILL.md",
+            "references/test-plan-schema.md"
+          ]
+        },
+        "10x-tdd": {
+          "files": [
+            "SKILL.md",
+            "references/progress-format.md"
+          ]
+        },
+        "10x-configure-hook": {
+          "files": [
+            "SKILL.md",
+            "references/anthropic.md",
+            "references/codex.md",
+            "references/copilot.md",
+            "references/cursor.md",
+            "references/other-harnesses.md"
+          ]
+        },
+        "10x-e2e-setup": {
+          "files": [
+            "SKILL.md",
+            "references/e2e-quality-rules.md",
+            "references/playwright-setup-templates.md",
+            "references/seed-test-pattern.md",
+            "references/test-stack-e2e-schema.md",
+            "references/tool-wiring.md"
+          ]
+        },
+        "10x-e2e": {
+          "files": [
+            "SKILL.md",
+            "references/browser-driven-generation.md",
+            "references/e2e-anti-patterns.md",
+            "references/e2e-prompt-template.md",
+            "references/e2e-quality-rules.md",
+            "references/mocking-external-apis.md",
+            "references/seed-test-pattern.md"
+          ]
+        },
+        "10x-observability-audit": {
+          "files": [
+            "SKILL.md",
+            "references/auditor-briefs.md",
+            "references/gap-taxonomy.md",
+            "references/report-template.md",
+            "references/runtime-probes.md",
+            "scripts/fake-ingest.mjs"
           ]
         }
       },
-      "prompts": [],
-      "configs": []
+      "prompts": [
+        "skill-explainer.md",
+        "m1l5-1-plan-integration.md",
+        "m1l5-2-constrain-approach.md",
+        "m1l5-3-extend-prerequisites.md",
+        "m1l5-4-store-plan.md",
+        "m3l2-ad-hoc-testing.md"
+      ],
+      "configs": [],
+      "representation": {
+        "lang": "en",
+        "tool": "claude-code",
+        "courseRules": false,
+        "rules": false
+      },
+      "installedReleaseId": "r-75b2f5248dc4fb09c82cf0d917b335627abacf5796ae27cc42667af18fe5b346",
+      "installedManifestHash": "e3a109d71a1e07423e6285992a83f4555bcbaab925ad85ea3e3b759132f19afb"
     }
+  },
+  "toolkit": {
+    "version": "v2.62.0",
+    "recordedAt": "2026-12-28T14:09:16.511Z"
   }
 }

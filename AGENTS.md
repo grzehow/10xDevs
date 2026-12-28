@@ -14,6 +14,8 @@ npx astro sync && npm run lint && npm test && npx astro check && npm run build
 
 `npx astro sync` is required after a fresh clone or dependency change: `.astro/types.d.ts` is generated and gitignored but sits in `tsconfig.include`, so `astro check` fails without it.
 
+Agent hooks (`.claude/settings.json`, scripts in `.claude/hooks/`, plain Node — no `jq` on the dev machine): after every `Write|Edit` the edited file is linted (Prettier rule off — `scripts/format-edited-file.mjs` formats it in parallel); at the end of a turn changed files are linted with the full config, then `npm test` and `astro check` run (`npm run build` does not). Both report with exit 2 + stderr, and the Stop hook sends you back once. If you change the hooks, their config or `scripts/__tests__/agent-hooks.test.mjs`, run `npm run test:hooks` (~20 s; the Stop hook runs it for you).
+
 The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-HTTP walk through the auth flow and a CSV upload. It needs a running server and a reachable Supabase, and has no filter argument, so single-case runs are impossible.
 
 ## Environment: two files, and silent degradation
@@ -56,14 +58,20 @@ The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-H
 - Deploy is manual: `npm run build`, then `npx wrangler deploy`; secrets via `npx wrangler secret put`. No deploy workflow exists.
 - Known mismatches, deliberately unfixed: `context/foundation/tech-stack.md` says `cloudflare-pages` but `wrangler.jsonc` targets Cloudflare **Workers**; `CLAUDE.md.scaffold` tells you to validate with zod (not a dependency) and to export `prerender = false` (unnecessary under `output: "server"`, and no route does it).
 
+## Mutation testing
+
+Repo uses Stryker for selective mutation testing on risk-critical modules.
+Run it only for code covered by the current change or a risk from test-plan.md,
+prefer narrowed scope with --mutate "path/to/file.ts:start-end", and do not chase
+100% mutation score. Survived mutants should be reviewed one by one: add an
+assertion only when the mutant represents a user-visible or business-relevant bug.
+
 ## Reference
 
 - `@README.md` — setup walkthrough
 - `@context/foundation/prd.md` — requirements, non-goals, deadline
 - `@context/foundation/tech-stack.md` — stack decisions
 
-
 <!-- BEGIN @przeprogramowani/10x-cli -->
-
 
 <!-- END @przeprogramowani/10x-cli -->
