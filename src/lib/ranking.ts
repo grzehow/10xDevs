@@ -11,7 +11,31 @@ export interface RankedTicket {
   score: number;
 }
 
-export type RankResult = { ok: true; tickets: RankedTicket[] } | { ok: false };
+export type ParseReason =
+  | "empty_file"
+  | "header_only"
+  | "too_many_rows"
+  | "wrong_separator"
+  | "missing_column"
+  | "extra_column"
+  | "column_order"
+  | "wrong_cell_count"
+  | "empty_cell"
+  | "duplicate_id"
+  | "unknown_severity"
+  | "invalid_count";
+
+export interface ParseRejection {
+  reason: ParseReason;
+  /** Data lines in the file (header and trailing blank lines excluded). Safe to log. */
+  rows: number;
+  /** 1-based file line; the header is line 1. */
+  line?: number;
+  /** A fixed column name from the schema, never file content. */
+  column?: string;
+}
+
+export type RankResult = { ok: true; tickets: RankedTicket[] } | { ok: false; rejection: ParseRejection };
 
 export const MAX_ROWS = 1000;
 export const MAX_BYTES = 1_048_576;
@@ -19,11 +43,20 @@ export const MAX_BYTES = 1_048_576;
 const SEVERITY_RANK: Record<Severity, number> = { warning: 0, minor: 1, major: 2, critical: 3 };
 export const WEIGHT_KEYS = ["warning", "minor", "major", "critical", "customer", "service"] as const;
 export type WeightKey = (typeof WEIGHT_KEYS)[number];
-const HEADER = "ticket_id,severity,number_of_customers,number_of_services";
+const COLUMNS = ["ticket_id", "severity", "number_of_customers", "number_of_services"] as const;
 // Capped at 9 digits so a huge count can't overflow the score to Infinity.
 const COUNT = /^\d{1,9}$/;
 
 const isSeverity = (value: string): value is Severity => Object.hasOwn(SEVERITY_RANK, value);
+
+// A line that is one cell containing ";" or a tab was split on the wrong separator.
+const hasWrongSeparator = (cells: string[]) => cells.length === 1 && /[;\t]/.test(cells[0]);
+
+// Keys that do not apply are omitted, so rejections compare exactly with deepEqual.
+const reject = (reason: ParseReason, rows: number, at: { line?: number; column?: string } = {}): RankResult => ({
+  ok: false,
+  rejection: { reason, rows, ...at },
+});
 
 export function parseWeights(rows: { key: string; value: unknown }[]): Weights | null {
   if (rows.length !== WEIGHT_KEYS.length) return null;
@@ -42,17 +75,33 @@ export function parseWeights(rows: { key: string; value: unknown }[]): Weights |
 export function rankTickets(csv: string, weights: Weights): RankResult {
   const lines = (csv.charCodeAt(0) === 0xfeff ? csv.slice(1) : csv).split(/\r?\n/);
   while (lines.length > 0 && lines.at(-1)?.trim() === "") lines.pop();
-  if (lines.length < 2 || lines.length > MAX_ROWS + 1) return { ok: false };
+  if (lines.length === 0) return reject("empty_file", 0);
   const [header, ...rows] = lines.map((line) => line.split(",").map((cell) => cell.trim()));
-  if (header.join(",") !== HEADER) return { ok: false };
+  const rowCount = rows.length;
+
+  // The checks run in a fixed order, so the same bad file always gets the same reason.
+  if (hasWrongSeparator(header)) return reject("wrong_separator", rowCount, { line: 1 });
+  const missing = COLUMNS.find((name) => !header.includes(name));
+  if (missing) return reject("missing_column", rowCount, { line: 1, column: missing });
+  if (header.length > COLUMNS.length) return reject("extra_column", rowCount, { line: 1 });
+  if (COLUMNS.some((name, i) => header[i] !== name)) return reject("column_order", rowCount, { line: 1 });
+  if (rowCount === 0) return reject("header_only", rowCount);
+  // Ahead of the row scan so the work stays bounded.
+  if (rowCount > MAX_ROWS) return reject("too_many_rows", rowCount);
 
   const seen = new Set<string>();
   const scored: (Omit<RankedTicket, "rank"> & { key: number })[] = [];
-  for (const cells of rows) {
-    if (cells.length !== 4) return { ok: false };
+  for (const [index, cells] of rows.entries()) {
+    const line = index + 2; // the header is line 1
+    if (hasWrongSeparator(cells)) return reject("wrong_separator", rowCount, { line });
+    if (cells.length !== COLUMNS.length) return reject("wrong_cell_count", rowCount, { line });
+    const emptyAt = cells.indexOf("");
+    if (emptyAt !== -1) return reject("empty_cell", rowCount, { line, column: COLUMNS[emptyAt] });
     const [ticketId, severity, customersRaw, servicesRaw] = cells as [string, string, string, string];
-    if (!ticketId || seen.has(ticketId) || !isSeverity(severity)) return { ok: false };
-    if (!COUNT.test(customersRaw) || !COUNT.test(servicesRaw)) return { ok: false };
+    if (seen.has(ticketId)) return reject("duplicate_id", rowCount, { line, column: "ticket_id" });
+    if (!isSeverity(severity)) return reject("unknown_severity", rowCount, { line, column: "severity" });
+    if (!COUNT.test(customersRaw)) return reject("invalid_count", rowCount, { line, column: "number_of_customers" });
+    if (!COUNT.test(servicesRaw)) return reject("invalid_count", rowCount, { line, column: "number_of_services" });
     seen.add(ticketId);
     const customers = Number(customersRaw);
     const services = Number(servicesRaw);
