@@ -305,10 +305,10 @@ None. No schema, config or data change.
 
 #### Automated
 
-- [x] 3.1 Linting passes, `scripts/smoke.mjs` included: `npm run lint`
-- [x] 3.2 The smoke script parses: `node --check scripts/smoke.mjs`
+- [x] 3.1 Linting passes, `scripts/smoke.mjs` included: `npm run lint` — 0962154
+- [x] 3.2 The smoke script parses: `node --check scripts/smoke.mjs` — 0962154
 
 #### Manual
 
-- [x] 3.3 `npm run smoke` passes, including the new steps, against a running preview and the cloud Supabase project
-- [x] 3.4 `review-fixes.md` shows R4 ticked and the `weights.astro` half open, and the count in `SKILL.md` matches the `steps` array
+- [x] 3.3 `npm run smoke` passes, including the new steps, against a running preview and the cloud Supabase project — 0962154
+- [x] 3.4 `review-fixes.md` shows R4 ticked and the `weights.astro` half open, and the count in `SKILL.md` matches the `steps` array — 0962154
