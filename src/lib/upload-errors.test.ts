@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { describeRejection } from "./upload-errors.ts";
+import { describeRejection, NOTHING_RANKED } from "./upload-errors.ts";
 import type { Rejection } from "./upload.ts";
 
 const HEADER = "ticket_id,severity,number_of_customers,number_of_services";
@@ -28,9 +28,11 @@ const ROW_REASONS = ["wrong_cell_count", "empty_cell", "duplicate_id", "unknown_
 const HEADER_REASONS = ["missing_column", "extra_column", "column_order"] as const;
 
 void describe("describeRejection", () => {
-  void test("gives every reason a non-empty message", () => {
+  void test("gives every reason its own message, then says nothing was ranked", () => {
     for (const rejection of Object.values(CASES)) {
-      assert.ok(describeRejection(rejection).length > 0, rejection.reason);
+      const message = describeRejection(rejection);
+      assert.ok(message.endsWith(NOTHING_RANKED), `${rejection.reason} lacks the whole-file sentence`);
+      assert.ok(message.slice(0, -NOTHING_RANKED.length).trim().length > 0, `${rejection.reason} has no message`);
     }
   });
 
@@ -57,7 +59,8 @@ void describe("describeRejection", () => {
   });
 
   void test("a missing column names the column", () => {
-    assert.ok(describeRejection(CASES.missing_column).includes("number_of_services"));
+    // The expected header lists every column, so it is removed before looking for the name.
+    assert.ok(describeRejection(CASES.missing_column).replace(HEADER, "").includes("number_of_services"));
   });
 
   void test("states the row and size limits", () => {

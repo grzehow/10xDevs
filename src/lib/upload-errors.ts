@@ -2,7 +2,7 @@ import { MAX_BYTES, MAX_ROWS } from "./ranking.ts";
 import type { Rejection } from "./upload.ts";
 
 const HEADER = "ticket_id,severity,number_of_customers,number_of_services";
-const NOTHING_RANKED = "Plik został odrzucony w całości, żadne zgłoszenie nie zostało uszeregowane.";
+export const NOTHING_RANKED = "Plik został odrzucony w całości, żadne zgłoszenie nie zostało uszeregowane.";
 
 interface At {
   line?: number | undefined;

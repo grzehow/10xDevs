@@ -144,6 +144,7 @@ const steps = [
         text.includes('data-error="file"') &&
         text.includes('data-reason="unknown_severity"') &&
         text.includes('data-line="3"') &&
+        text.includes('data-column="severity"') &&
         !text.includes("data-ticket-id="),
     },
   ],
