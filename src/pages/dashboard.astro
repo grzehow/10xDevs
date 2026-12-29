@@ -1,13 +1,10 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { createClient } from "@/lib/supabase";
-import { parseWeights } from "@/lib/ranking";
+import { describeRejection } from "@/lib/upload-errors";
 import { rankUpload } from "@/lib/upload";
+import { readWeights } from "@/lib/weights-load";
 
-// TODO(S-03): one generic message for every bad-file case. Give missing column, empty cell,
-// wrong separator, unknown severity, duplicate id and size limit their own message (needs rankTickets to return a reason).
-const FILE_ERROR =
-  "Nie udało się przetworzyć pliku. Sprawdź, czy ma nagłówek ticket_id,severity,number_of_customers,number_of_services i poprawne wartości.";
 const WEIGHTS_ERROR = "Nie udało się wczytać wag reguły. Spróbuj ponownie za chwilę.";
 
 const scoreFormat = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
@@ -15,15 +12,19 @@ const scoreFormat = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 1, m
 const { role } = Astro.locals;
 const accountLabel = role === "admin" ? "Konto administracyjne" : "Konto operatorskie";
 
-async function loadWeights() {
-  const supabase = createClient(Astro.request.headers, Astro.cookies);
-  const result = supabase ? await supabase.from("scoring_weights").select("key, value") : null;
-  return result && !result.error ? parseWeights(result.data) : null;
+function loadWeights() {
+  return readWeights(createClient(Astro.request.headers, Astro.cookies), "/dashboard");
 }
 
 const outcome = Astro.request.method === "POST" ? await rankUpload(Astro.request, loadWeights) : null;
 const failed = outcome && !outcome.ok ? outcome.error : null;
-const error = failed && (failed === "file" ? FILE_ERROR : WEIGHTS_ERROR);
+// A bad file is the user's mistake (200); unreadable weights are a server fault.
+if (failed === "weights") Astro.response.status = 503;
+const rejection = outcome && !outcome.ok && outcome.error === "file" ? outcome.rejection : null;
+// Upload-level rejections carry only a reason; parser rejections may add a line and a schema column name.
+const line = rejection && "line" in rejection ? rejection.line : undefined;
+const column = rejection && "column" in rejection ? rejection.column : undefined;
+const error = failed && (rejection ? describeRejection(rejection) : WEIGHTS_ERROR);
 const ranked = outcome?.ok ? outcome : null;
 ---
 
@@ -50,7 +51,14 @@ const ranked = outcome?.ok ? outcome : null;
         </button>
       </form>
       {error && (
-        <p role="alert" data-error={failed} class="mt-4 max-w-md text-sm text-red-200">
+        <p
+          role="alert"
+          data-error={failed}
+          data-reason={rejection?.reason}
+          data-line={line}
+          data-column={column}
+          class="mt-4 max-w-md text-sm text-red-200"
+        >
           {error}
         </p>
       )}

@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { MAX_ROWS, parseWeights, rankTickets, type Weights } from "./ranking.ts";
+import { MAX_ROWS, parseWeights, rankTickets, type ParseReason, type Weights } from "./ranking.ts";
 
 const HEADER = "ticket_id,severity,number_of_customers,number_of_services";
 const W: Weights = { warning: 1, minor: 5, major: 10, critical: 15, customer: 3, service: 1 };
 
 const csv = (...rows: string[]) => [HEADER, ...rows].join("\n");
+// Keys that do not apply are left out, so deepEqual stays exact.
+const rejected = (reason: ParseReason, rows: number, at: { line?: number; column?: string } = {}) => ({
+  ok: false,
+  rejection: { reason, rows, ...at },
+});
 const ids = (text: string, weights = W) => {
   const result = rankTickets(text, weights);
   assert.ok(result.ok);
@@ -78,58 +83,169 @@ void describe("rankTickets", () => {
 
   void test("rejects invalid files", () => {
     const tooMany = Array.from({ length: MAX_ROWS + 1 }, (_, i) => `T${String(i)},minor,0,0`);
-    const bad = [
-      "",
-      HEADER,
-      "ticket_id,severity,number_of_services,number_of_customers\nT1,minor,1,0",
-      csv(...tooMany),
-      csv("T1,minor,0,0", "T1,major,0,0"),
-      csv(",minor,0,0"),
-      csv("T1,urgent,0,0"),
-      csv("T1,Minor,0,0"),
-      csv("T1,minor,-1,0"),
-      csv("T1,minor,1.5,0"),
-      csv("T1,minor,,0"),
-      csv("T1,minor,1234567890,0"),
-      csv("T1,minor,0"),
-      csv("T1,minor,0,0,0"),
-      "ticket_id;severity;number_of_customers;number_of_services\nT1;minor;0;0",
+    const bad: [string, ReturnType<typeof rejected>][] = [
+      ["", rejected("empty_file", 0)],
+      [HEADER, rejected("header_only", 0)],
+      [
+        "ticket_id,severity,number_of_services,number_of_customers\nT1,minor,1,0",
+        rejected("column_order", 1, { line: 1 }),
+      ],
+      [csv(...tooMany), rejected("too_many_rows", MAX_ROWS + 1)],
+      [csv("T1,minor,0,0", "T1,major,0,0"), rejected("duplicate_id", 2, { line: 3, column: "ticket_id" })],
+      [csv(",minor,0,0"), rejected("empty_cell", 1, { line: 2, column: "ticket_id" })],
+      [csv("T1,urgent,0,0"), rejected("unknown_severity", 1, { line: 2, column: "severity" })],
+      [csv("T1,Minor,0,0"), rejected("unknown_severity", 1, { line: 2, column: "severity" })],
+      [csv("T1,minor,-1,0"), rejected("invalid_count", 1, { line: 2, column: "number_of_customers" })],
+      [csv("T1,minor,1.5,0"), rejected("invalid_count", 1, { line: 2, column: "number_of_customers" })],
+      [csv("T1,minor,,0"), rejected("empty_cell", 1, { line: 2, column: "number_of_customers" })],
+      [csv("T1,minor,1234567890,0"), rejected("invalid_count", 1, { line: 2, column: "number_of_customers" })],
+      [csv("T1,minor,0"), rejected("wrong_cell_count", 1, { line: 2 })],
+      [csv("T1,minor,0,0,0"), rejected("wrong_cell_count", 1, { line: 2 })],
+      [
+        "ticket_id;severity;number_of_customers;number_of_services\nT1;minor;0;0",
+        rejected("wrong_separator", 1, { line: 1 }),
+      ],
     ];
-    for (const text of bad) assert.deepEqual(rankTickets(text, W), { ok: false }, JSON.stringify(text));
+    for (const [text, expected] of bad) assert.deepEqual(rankTickets(text, W), expected, JSON.stringify(text));
+  });
+
+  void test("every parse reason reports its line and column", () => {
+    const cases: [string, ReturnType<typeof rejected>][] = [
+      ["\n\n", rejected("empty_file", 0)],
+      ["\uFEFF", rejected("empty_file", 0)],
+      [`${HEADER}\n\n`, rejected("header_only", 0)],
+      [
+        csv(...Array.from({ length: MAX_ROWS + 1 }, (_, i) => `T${String(i)},minor,0,0`)),
+        rejected("too_many_rows", 1001),
+      ],
+      [
+        "ticket_id\tseverity\tnumber_of_customers\tnumber_of_services\nT1\tminor\t0\t0",
+        rejected("wrong_separator", 1, { line: 1 }),
+      ],
+      [csv("T1\tminor\t0\t0"), rejected("wrong_separator", 1, { line: 2 })],
+      [csv("T1;minor;0;0"), rejected("wrong_separator", 1, { line: 2 })],
+      [
+        "ticket_id,severity,number_of_customers\nT1,minor,0",
+        rejected("missing_column", 1, { line: 1, column: "number_of_services" }),
+      ],
+      // The first missing name in schema order is reported, not the first one in the file.
+      [
+        "ticket_id,severity,customers,services\nT1,minor,0,0",
+        rejected("missing_column", 1, { line: 1, column: "number_of_customers" }),
+      ],
+      [`${HEADER},note\nT1,minor,0,0,x`, rejected("extra_column", 1, { line: 1 })],
+      [
+        "severity,ticket_id,number_of_customers,number_of_services\nminor,T1,0,0",
+        rejected("column_order", 1, { line: 1 }),
+      ],
+      [csv("T1,minor,0,0", "T2\tminor\t0\t0", "T3,minor,0,0"), rejected("wrong_separator", 3, { line: 3 })],
+      [csv("T1,minor,0,0", "", "T3,minor,0,0"), rejected("wrong_cell_count", 3, { line: 3 })],
+      [csv("T1,minor,0,"), rejected("empty_cell", 1, { line: 2, column: "number_of_services" })],
+      [
+        csv("T1,minor,0,0", "T2,minor,0,0", "T2,minor,0,0"),
+        rejected("duplicate_id", 3, { line: 4, column: "ticket_id" }),
+      ],
+      [csv("T1,minor,0,x"), rejected("invalid_count", 1, { line: 2, column: "number_of_services" })],
+    ];
+    for (const [text, expected] of cases) assert.deepEqual(rankTickets(text, W), expected, JSON.stringify(text));
+  });
+
+  void test("checks run in a fixed order", () => {
+    const tooMany = Array.from({ length: MAX_ROWS + 1 }, (_, i) => `T${String(i)},minor,0,0`);
+    const swapped = "ticket_id,severity,number_of_services,number_of_customers";
+    const cases: [string, ReturnType<typeof rejected>][] = [
+      // A header problem beats a bad row.
+      [`${swapped}\nT1,urgent,0,0`, rejected("column_order", 1, { line: 1 })],
+      // A separator problem in the header beats a missing column.
+      ["ticket_id;severity\nT1;minor", rejected("wrong_separator", 1, { line: 1 })],
+      // A missing column beats extra cells.
+      [
+        "ticket_id,severity,number_of_customers,other,x\nT1,minor,0,0,0",
+        rejected("missing_column", 1, { line: 1, column: "number_of_services" }),
+      ],
+      // Extra cells beat a wrong order.
+      [`note,${HEADER}\nx,T1,minor,0,0`, rejected("extra_column", 1, { line: 1 })],
+      // The row cap is checked before any row is read.
+      [csv("T0,urgent,0,0", ...tooMany), rejected("too_many_rows", MAX_ROWS + 2)],
+      // Cell count beats an empty cell.
+      [csv("T1,minor,"), rejected("wrong_cell_count", 1, { line: 2 })],
+      // An empty cell beats an invalid count, wherever the count is.
+      [csv("T1,minor,,abc"), rejected("empty_cell", 1, { line: 2, column: "number_of_customers" })],
+      [csv("T1,minor,abc,"), rejected("empty_cell", 1, { line: 2, column: "number_of_services" })],
+      // A duplicate id beats an unknown severity.
+      [csv("T1,minor,0,0", "T1,urgent,0,0"), rejected("duplicate_id", 2, { line: 3, column: "ticket_id" })],
+      // An unknown severity beats an invalid count.
+      [csv("T1,urgent,abc,0"), rejected("unknown_severity", 1, { line: 2, column: "severity" })],
+      // Customers are checked before services.
+      [csv("T1,minor,abc,abc"), rejected("invalid_count", 1, { line: 2, column: "number_of_customers" })],
+    ];
+    for (const [text, expected] of cases) assert.deepEqual(rankTickets(text, W), expected, JSON.stringify(text));
+  });
+
+  void test("the first problem in file order wins", () => {
+    const text = csv("A,minor,0,0", "B,urgent,0,0", "C,minor,0,0", "D,minor,0,0", "E,minor,0,0", "F,,0,0");
+    assert.deepEqual(rankTickets(text, W), rejected("unknown_severity", 6, { line: 3, column: "severity" }));
+  });
+
+  void test("line numbers survive BOM, CRLF and blank lines", () => {
+    assert.deepEqual(
+      rankTickets(`\uFEFF${HEADER}\r\nT1,minor,0,0\r\nT2,urgent,0,0\r\n`, W),
+      rejected("unknown_severity", 2, { line: 3, column: "severity" }),
+    );
+    // A blank line mid-file is itself the first problem and keeps its own line number.
+    assert.deepEqual(
+      rankTickets(`\uFEFF${HEADER}\r\nT1,minor,0,0\r\n\r\nT2,urgent,0,0\r\n`, W),
+      rejected("wrong_cell_count", 3, { line: 3 }),
+    );
+    // Trailing blank lines are not data lines.
+    assert.deepEqual(
+      rankTickets(`${HEADER}\nT1,urgent,0,0\n\n  \n`, W),
+      rejected("unknown_severity", 1, { line: 2, column: "severity" }),
+    );
   });
 
   void test("one invalid row after valid rows rejects the whole file", () => {
     const valid = ["V1,minor,0,0", "V2,major,1,1"];
-    const bad = [
-      csv(...valid, "T1,minor,0"),
-      csv(...valid, "T1,minor,0,0,0"),
-      csv(...valid, "T1,urgent,0,0"),
-      csv(...valid, "T1,minor,-1,0"),
-      csv(...valid, "T1,minor,,0"),
-      csv(...valid, ",minor,0,0"),
-      csv("A,minor,0,0", "B,urgent,0,0", "C,minor,0,0"),
-      csv("T1,minor,0,0\n\nT2,minor,0,0"),
+    const bad: [string, ReturnType<typeof rejected>][] = [
+      [csv(...valid, "T1,minor,0"), rejected("wrong_cell_count", 3, { line: 4 })],
+      [csv(...valid, "T1,minor,0,0,0"), rejected("wrong_cell_count", 3, { line: 4 })],
+      [csv(...valid, "T1,urgent,0,0"), rejected("unknown_severity", 3, { line: 4, column: "severity" })],
+      [csv(...valid, "T1,minor,-1,0"), rejected("invalid_count", 3, { line: 4, column: "number_of_customers" })],
+      [csv(...valid, "T1,minor,,0"), rejected("empty_cell", 3, { line: 4, column: "number_of_customers" })],
+      [csv(...valid, ",minor,0,0"), rejected("empty_cell", 3, { line: 4, column: "ticket_id" })],
+      [
+        csv("A,minor,0,0", "B,urgent,0,0", "C,minor,0,0"),
+        rejected("unknown_severity", 3, { line: 3, column: "severity" }),
+      ],
+      [csv("T1,minor,0,0\n\nT2,minor,0,0"), rejected("wrong_cell_count", 3, { line: 3 })],
     ];
-    for (const text of bad) assert.deepEqual(rankTickets(text, W), { ok: false }, JSON.stringify(text));
+    for (const [text, expected] of bad) assert.deepEqual(rankTickets(text, W), expected, JSON.stringify(text));
   });
 
   void test("rejects hostile counts and severities", () => {
-    const hostile = [
-      "T1,minor,abc,0",
-      "T1,minor,+1,0",
-      "T1,minor,1e3,0",
-      "T1,minor,0x10,0",
-      "T1,minor,١,0",
-      'T1,minor,"2",0',
-      "T1,constructor,0,0",
-      "T1,__proto__,0,0",
-      "T1,toString,0,0",
-      "T1,hasOwnProperty,0,0",
-      'T1,"major",0,0',
+    const count = rejected("invalid_count", 2, { line: 3, column: "number_of_customers" });
+    const severity = rejected("unknown_severity", 2, { line: 3, column: "severity" });
+    // [hostile cell text, row, expected rejection]
+    const hostile: [string, string, ReturnType<typeof rejected>][] = [
+      ["abc", "T1,minor,abc,0", count],
+      ["+1", "T1,minor,+1,0", count],
+      ["1e3", "T1,minor,1e3,0", count],
+      ["0x10", "T1,minor,0x10,0", count],
+      ["١", "T1,minor,١,0", count],
+      ['"2"', 'T1,minor,"2",0', count],
+      ["constructor", "T1,constructor,0,0", severity],
+      ["__proto__", "T1,__proto__,0,0", severity],
+      ["toString", "T1,toString,0,0", severity],
+      ["hasOwnProperty", "T1,hasOwnProperty,0,0", severity],
+      ['"major"', 'T1,"major",0,0', severity],
     ];
-    for (const row of hostile) {
+    for (const [value, row, expected] of hostile) {
       const text = csv("V1,minor,0,0", row);
-      assert.deepEqual(rankTickets(text, W), { ok: false }, JSON.stringify(text));
+      const result = rankTickets(text, W);
+      assert.deepEqual(result, expected, JSON.stringify(text));
+      // The rejection carries no file content.
+      // Compared in its JSON-escaped form, or a quoted value could never match.
+      assert.ok(!JSON.stringify(result).includes(JSON.stringify(value).slice(1, -1)), JSON.stringify(value));
     }
   });
 

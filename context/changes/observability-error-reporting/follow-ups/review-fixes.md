@@ -1,0 +1,9 @@
+# Review follow-ups: observability-error-reporting
+
+Queued from `reviews/impl-review.md` (2026-12-28).
+
+- [ ] **F2 — PR description note.** When this branch becomes a PR, say that commit `6c8be4b` (p1) also carries local work that is not part of this change: agent hooks (`.claude/hooks/*`, `.claude/settings.json`), `scripts/__tests__/agent-hooks.test.mjs`, `stryker.config.json`, `package.json` (`test:hooks`), `.gitignore` and the AGENTS.md hooks and mutation-testing sections, plus the observability audit report. Mention that `.gitignore` now also ignores `.claude/.10x-cli-manifest.json`, `.stryker-tmp` and `reports/`, which removes them from ESLint (AGENTS.md tripwire).
+- [ ] **F5 — repeat the manual drill.** The middleware now delegates to `decideGate` (`src/lib/gate.ts`). Before release, repeat plan steps 3.5 (auth outage returns the 503 page on `/dashboard` and `/admin`) and 3.6 (sign-out lands on `/`, `/dashboard` redirects to `/auth/signin`) once, since the unit tests cannot see Astro's real redirect objects.
+- [x] **R4 — done in `csv-error-messages` (S-03)** (from the verify audit, `context/audits/observability/2026-12-28_verify-sign-in-session-gate-csv-ranking-admin-weights.md`). `rankTickets` returns a reason, the `formData()` catch in `upload.ts` is bound, and a rejected upload logs the reason and row count only.
+- [ ] **W4 — `weights.astro` half, still open** (same audit). Replace `.catch(() => new FormData())` in `weights.astro:31` with a logged distinction between a parse failure and empty input. Never log weight values.
+- [ ] **F7 — alert on rate, not on presence.** `auth.unavailable` (error) and `auth.role_rejected` (warn) are logged once per request that carries a session cookie, not once per outage or per user. When an alert is set on these events in the Workers log dashboard, threshold it on rate and expect volume to scale with traffic.
