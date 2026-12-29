@@ -3,7 +3,7 @@ project: "NOC Priority"
 version: 1
 status: draft
 created: 2026-09-28
-updated: 2026-10-06
+updated: 2026-12-29
 prd_version: 1
 main_goal: speed
 top_blocker: time
@@ -57,7 +57,7 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 | F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | in-progress |
 | S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | in-progress |
 | S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | in-progress |
-| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | proposed    |
+| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | in-progress |
 | S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | in-progress |
 | S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | proposed    |
 
@@ -150,7 +150,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Unknowns:**
   - Które przypadki niepoprawnego pliku dostają własny komunikat, a które wspólny — brakująca kolumna, pusta komórka, zły separator, nieznana wartość `severity`, plik pusty? — Owner: user. Block: no.
 - **Risk:** Częściowe wgranie jest groźniejsze niż odrzucenie całego pliku — operator mógłby uszeregować niepełną kolejkę, nie wiedząc o tym. Obsługa błędnych plików to praca bez końca, więc zakres trzeba domknąć na przypadkach z US-02.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-04: Administrator widzi i zmienia wagi reguły
 
