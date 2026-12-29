@@ -277,29 +277,29 @@ None. No schema, config or data change.
 
 #### Automated
 
-- [x] 1.1 Unit tests pass, with the scoring, tie-break and determinism tests unedited: `npm test`
-- [x] 1.2 Type check passes: `npx astro sync && npx astro check`
-- [x] 1.3 Linting passes: `npm run lint`
+- [x] 1.1 Unit tests pass, with the scoring, tie-break and determinism tests unedited: `npm test` — 1a70af2
+- [x] 1.2 Type check passes: `npx astro sync && npx astro check` — 1a70af2
+- [x] 1.3 Linting passes: `npm run lint` — 1a70af2
 
 #### Manual
 
-- [x] 1.4 Stryker narrowed to the rejection branches of `rankTickets` is run, and each survived mutant is reviewed one by one
+- [x] 1.4 Stryker narrowed to the rejection branches of `rankTickets` is run, and each survived mutant is reviewed one by one — 1a70af2
 
 ### Phase 2: Upload plumbing, logging and messages
 
 #### Automated
 
-- [ ] 2.1 Unit tests pass: `npm test`
-- [ ] 2.2 Type check passes, which also proves every reason has a message: `npx astro sync && npx astro check`
-- [ ] 2.3 Linting passes: `npm run lint`
-- [ ] 2.4 Build passes: `npm run build`
-- [ ] 2.5 `TODO(S-03)` no longer appears under `src/`
+- [x] 2.1 Unit tests pass: `npm test`
+- [x] 2.2 Type check passes, which also proves every reason has a message: `npx astro sync && npx astro check`
+- [x] 2.3 Linting passes: `npm run lint`
+- [x] 2.4 Build passes: `npm run build`
+- [x] 2.5 `TODO(S-03)` no longer appears under `src/`
 
 #### Manual
 
-- [ ] 2.6 One bad file per category shows a message that names the problem, with the correct line and column for row problems
-- [ ] 2.7 Uploading a corrected file right after a bad one ranks it without signing in again
-- [ ] 2.8 Each bad upload leaves one `upload.rejected` warning with reason and rows and no ticket id or cell value
+- [x] 2.6 One bad file per category shows a message that names the problem, with the correct line and column for row problems
+- [x] 2.7 Uploading a corrected file right after a bad one ranks it without signing in again
+- [x] 2.8 Each bad upload leaves one `upload.rejected` warning with reason and rows and no ticket id or cell value
 
 ### Phase 3: Smoke coverage and bookkeeping
 
