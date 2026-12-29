@@ -27,7 +27,7 @@ Report the first failing step with its actual output. Do not summarize a failure
 
 ## With `smoke` ($ARGUMENTS contains "smoke")
 
-`scripts/smoke.mjs` drives the real auth flow over HTTP: 9 assertions from `home renders` through `dashboard redirects after signout`. It needs a running server and a reachable Supabase, and it has no filter argument — it is all-or-nothing.
+`scripts/smoke.mjs` drives the real auth flow over HTTP: 25 steps from `home renders` through `weights screen redirects after admin signout`. It needs a running server and a reachable Supabase, and it has no filter argument — it is all-or-nothing.
 
 1. `npx supabase start` (Docker, ~7 GB RAM). If it is already running, skip.
 2. Write both env files. Cloudflare's workerd reads `.dev.vars`, not `.env`, and `npm run preview` runs on workerd — so `.env` alone silently yields an auth-disabled app:

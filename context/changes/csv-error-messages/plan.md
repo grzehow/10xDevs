@@ -289,26 +289,26 @@ None. No schema, config or data change.
 
 #### Automated
 
-- [x] 2.1 Unit tests pass: `npm test`
-- [x] 2.2 Type check passes, which also proves every reason has a message: `npx astro sync && npx astro check`
-- [x] 2.3 Linting passes: `npm run lint`
-- [x] 2.4 Build passes: `npm run build`
-- [x] 2.5 `TODO(S-03)` no longer appears under `src/`
+- [x] 2.1 Unit tests pass: `npm test` — 1daa3d3
+- [x] 2.2 Type check passes, which also proves every reason has a message: `npx astro sync && npx astro check` — 1daa3d3
+- [x] 2.3 Linting passes: `npm run lint` — 1daa3d3
+- [x] 2.4 Build passes: `npm run build` — 1daa3d3
+- [x] 2.5 `TODO(S-03)` no longer appears under `src/` — 1daa3d3
 
 #### Manual
 
-- [x] 2.6 One bad file per category shows a message that names the problem, with the correct line and column for row problems
-- [x] 2.7 Uploading a corrected file right after a bad one ranks it without signing in again
-- [x] 2.8 Each bad upload leaves one `upload.rejected` warning with reason and rows and no ticket id or cell value
+- [x] 2.6 One bad file per category shows a message that names the problem, with the correct line and column for row problems — 1daa3d3
+- [x] 2.7 Uploading a corrected file right after a bad one ranks it without signing in again — 1daa3d3
+- [x] 2.8 Each bad upload leaves one `upload.rejected` warning with reason and rows and no ticket id or cell value — 1daa3d3
 
 ### Phase 3: Smoke coverage and bookkeeping
 
 #### Automated
 
-- [ ] 3.1 Linting passes, `scripts/smoke.mjs` included: `npm run lint`
-- [ ] 3.2 The smoke script parses: `node --check scripts/smoke.mjs`
+- [x] 3.1 Linting passes, `scripts/smoke.mjs` included: `npm run lint`
+- [x] 3.2 The smoke script parses: `node --check scripts/smoke.mjs`
 
 #### Manual
 
-- [ ] 3.3 `npm run smoke` passes, including the new steps, against a running preview and the cloud Supabase project
-- [ ] 3.4 `review-fixes.md` shows R4 ticked and the `weights.astro` half open, and the count in `SKILL.md` matches the `steps` array
+- [x] 3.3 `npm run smoke` passes, including the new steps, against a running preview and the cloud Supabase project
+- [x] 3.4 `review-fixes.md` shows R4 ticked and the `weights.astro` half open, and the count in `SKILL.md` matches the `steps` array
