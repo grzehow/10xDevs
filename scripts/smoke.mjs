@@ -139,8 +139,53 @@ const steps = [
     {
       status: 200,
       // Valid row first, so skipping the bad row would render SMOKE-OK. data-error tells a file error from a weights
-      // failure (same alert) without asserting its Polish copy.
-      bodyCheck: (text) => text.includes('data-error="file"') && !text.includes("data-ticket-id="),
+      // failure (same alert), and data-reason and data-line name the problem, without asserting its Polish copy.
+      bodyCheck: (text) =>
+        text.includes('data-error="file"') &&
+        text.includes('data-reason="unknown_severity"') &&
+        text.includes('data-line="3"') &&
+        !text.includes("data-ticket-id="),
+    },
+  ],
+  [
+    "dashboard names a wrong separator",
+    () =>
+      request("/dashboard", {
+        method: "POST",
+        multipart: csvUpload("ticket_id;severity;number_of_customers;number_of_services\nSMOKE-SEMI;minor;0;0\n"),
+      }),
+    {
+      status: 200,
+      bodyCheck: (text) => text.includes('data-reason="wrong_separator"') && !text.includes("data-ticket-id="),
+    },
+  ],
+  [
+    "dashboard names a header-only file",
+    () =>
+      request("/dashboard", {
+        method: "POST",
+        multipart: csvUpload("ticket_id,severity,number_of_customers,number_of_services\n"),
+      }),
+    { status: 200, bodyCheck: (text) => text.includes('data-reason="header_only"') },
+  ],
+  [
+    "dashboard accepts a corrected file after a rejected one",
+    async () => {
+      const header = "ticket_id,severity,number_of_customers,number_of_services\n";
+      const bad = await request("/dashboard", {
+        method: "POST",
+        multipart: csvUpload(`${header}SMOKE-FIX,urgent,0,0\n`),
+      });
+      const fixed = await request("/dashboard", {
+        method: "POST",
+        multipart: csvUpload(`${header}SMOKE-FIX,minor,0,0\n`),
+      });
+      return { ...fixed, status: bad.status === 200 ? fixed.status : bad.status, bad };
+    },
+    {
+      status: 200,
+      bodyCheck: (text, actual) =>
+        actual.bad.text.includes('data-reason="unknown_severity"') && text.includes('data-ticket-id="SMOKE-FIX"'),
     },
   ],
   [
