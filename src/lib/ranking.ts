@@ -49,6 +49,8 @@ const COUNT = /^\d{1,9}$/;
 
 const isSeverity = (value: string): value is Severity => Object.hasOwn(SEVERITY_RANK, value);
 
+const splitCells = (line: string) => line.split(",").map((cell) => cell.trim());
+
 // A line that is one cell containing ";" or a tab was split on the wrong separator.
 const hasWrongSeparator = (cells: string[]) => cells.length === 1 && /[;\t]/.test(cells[0]);
 
@@ -76,8 +78,8 @@ export function rankTickets(csv: string, weights: Weights): RankResult {
   const lines = (csv.charCodeAt(0) === 0xfeff ? csv.slice(1) : csv).split(/\r?\n/);
   while (lines.length > 0 && lines.at(-1)?.trim() === "") lines.pop();
   if (lines.length === 0) return reject("empty_file", 0);
-  const [header, ...rows] = lines.map((line) => line.split(",").map((cell) => cell.trim()));
-  const rowCount = rows.length;
+  const header = splitCells(lines[0]);
+  const rowCount = lines.length - 1;
 
   // The checks run in a fixed order, so the same bad file always gets the same reason.
   if (hasWrongSeparator(header)) return reject("wrong_separator", rowCount, { line: 1 });
@@ -86,12 +88,12 @@ export function rankTickets(csv: string, weights: Weights): RankResult {
   if (header.length > COLUMNS.length) return reject("extra_column", rowCount, { line: 1 });
   if (COLUMNS.some((name, i) => header[i] !== name)) return reject("column_order", rowCount, { line: 1 });
   if (rowCount === 0) return reject("header_only", rowCount);
-  // Ahead of the row scan so the work stays bounded.
+  // Ahead of splitting any row, so an oversized file costs no per-row work.
   if (rowCount > MAX_ROWS) return reject("too_many_rows", rowCount);
 
   const seen = new Set<string>();
   const scored: (Omit<RankedTicket, "rank"> & { key: number })[] = [];
-  for (const [index, cells] of rows.entries()) {
+  for (const [index, cells] of lines.slice(1).map(splitCells).entries()) {
     const line = index + 2; // the header is line 1
     if (hasWrongSeparator(cells)) return reject("wrong_separator", rowCount, { line });
     if (cells.length !== COLUMNS.length) return reject("wrong_cell_count", rowCount, { line });

@@ -163,6 +163,8 @@ void describe("rankTickets", () => {
         "ticket_id,severity,number_of_customers,other,x\nT1,minor,0,0,0",
         rejected("missing_column", 1, { line: 1, column: "number_of_services" }),
       ],
+      // Extra cells beat a wrong order.
+      [`note,${HEADER}\nx,T1,minor,0,0`, rejected("extra_column", 1, { line: 1 })],
       // The row cap is checked before any row is read.
       [csv("T0,urgent,0,0", ...tooMany), rejected("too_many_rows", MAX_ROWS + 2)],
       // Cell count beats an empty cell.
@@ -242,7 +244,8 @@ void describe("rankTickets", () => {
       const result = rankTickets(text, W);
       assert.deepEqual(result, expected, JSON.stringify(text));
       // The rejection carries no file content.
-      assert.ok(!JSON.stringify(result).includes(value), JSON.stringify(value));
+      // Compared in its JSON-escaped form, or a quoted value could never match.
+      assert.ok(!JSON.stringify(result).includes(JSON.stringify(value).slice(1, -1)), JSON.stringify(value));
     }
   });
 
