@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Mail, Lock, LogIn } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
 import { PasswordToggle } from "@/components/auth/PasswordToggle";
@@ -14,6 +14,20 @@ export default function SignInForm({ serverError }: Props) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+
+  // The form posts natively, so React does not track the request: the pending state is set on submit.
+  const [pending, setPending] = useState(false);
+
+  // Going back can restore this page as it was left, with the button still disabled.
+  useEffect(() => {
+    const reset = () => {
+      setPending(false);
+    };
+    window.addEventListener("pageshow", reset);
+    return () => {
+      window.removeEventListener("pageshow", reset);
+    };
+  }, []);
 
   function validate() {
     const next: typeof errors = {};
@@ -36,7 +50,9 @@ export default function SignInForm({ serverError }: Props) {
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     if (!validate()) {
       e.preventDefault();
+      return;
     }
+    setPending(true);
   }
 
   return (
@@ -79,7 +95,7 @@ export default function SignInForm({ serverError }: Props) {
 
       <ServerError message={serverError} />
 
-      <SubmitButton pendingText="Logowanie..." icon={<LogIn className="size-4" />}>
+      <SubmitButton pending={pending} pendingText="Logowanie..." icon={<LogIn className="size-4" />}>
         Zaloguj się
       </SubmitButton>
     </form>
