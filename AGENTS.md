@@ -16,7 +16,7 @@ npx astro sync && npm run lint && npm test && npx astro check && npm run build
 
 Agent hooks (`.claude/settings.json`, scripts in `.claude/hooks/`, plain Node — no `jq` on the dev machine): after every `Write|Edit` the edited file is linted (Prettier rule off — `scripts/format-edited-file.mjs` formats it in parallel); at the end of a turn changed files are linted with the full config, then `npm test` and `astro check` run (`npm run build` does not). Both report with exit 2 + stderr, and the Stop hook sends you back once. If you change the hooks, their config or `scripts/__tests__/agent-hooks.test.mjs`, run `npm run test:hooks` (~20 s; the Stop hook runs it for you).
 
-The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-HTTP walk through the auth flow and a CSV upload. It needs a running server and a reachable Supabase, and has no filter argument, so single-case runs are impossible.
+The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-HTTP walk through the auth flow and a CSV upload. It needs a running server, a reachable Supabase and `SUPABASE_URL` / `SUPABASE_KEY` (loaded from `.env`; used to call Supabase directly as the operator), and has no filter argument, so single-case runs are impossible.
 
 ## Environment: two files, and silent degradation
 

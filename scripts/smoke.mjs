@@ -100,6 +100,79 @@ function newestSaveShowsRestore(text) {
   );
 }
 
+// The operator goes around the app, straight to Supabase, with a real token of their own. pgTAP makes up the JWT claims;
+// these steps prove the policies hold for the claims Supabase actually issues. Every write is shaped to change nothing
+// even if a rule is broken (current values, a filter matching no row, a duplicate key), except the history insert.
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+let operatorToken = null;
+let weightsBefore = null;
+
+async function supabaseRequest(path, { method = "GET", body, token = operatorToken } = {}) {
+  if (!supabaseUrl || !supabaseKey) return { status: 0, location: "SUPABASE_URL / SUPABASE_KEY not set", text: "" };
+  const response = await fetch(supabaseUrl + path, {
+    method,
+    headers: {
+      apikey: supabaseKey,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  return { status: response.status, location: "", text: await response.text() };
+}
+
+const WEIGHTS_PATH = "/rest/v1/scoring_weights";
+const readWeightRows = () => supabaseRequest(`${WEIGHTS_PATH}?select=key,value&order=key`);
+
+async function operatorApiSignin() {
+  const response = await supabaseRequest("/auth/v1/token?grant_type=password", {
+    method: "POST",
+    body: { email, password },
+    token: null,
+  });
+  operatorToken = response.status === 200 ? JSON.parse(response.text).access_token : null;
+  return response;
+}
+
+// Positive control: without it, every denial below would also pass for a token that does not work at all.
+async function operatorReadsWeights() {
+  const response = await readWeightRows();
+  if (response.status === 200) weightsBefore = JSON.parse(response.text);
+  return response;
+}
+
+const currentValue = (key) => weightsBefore?.find((row) => row.key === key)?.value;
+
+const denied = (text) => text.includes('"42501"');
+const noRows = (text) => text === "[]";
+
+// Disguised spellings of the admin paths. Whatever the server answers, it must not be an admin screen or a save.
+const ADMIN_PATH_VARIANTS = [
+  "/admin/weights/",
+  "//admin/weights",
+  "/ADMIN/weights",
+  "/%61dmin/weights",
+  "/admin%2Fweights",
+  "/%61dmin/history",
+  "//admin/history",
+];
+
+async function probeAdminVariants() {
+  const form = Object.fromEntries(WEIGHT_KEYS.map((key) => [key, String(currentValue(key)).replace(".", ",")]));
+  const leaks = [];
+  for (const path of ADMIN_PATH_VARIANTS) {
+    for (const options of [{}, { method: "POST", form }]) {
+      const { text, location } = await request(path, options);
+      if (/name="major"|data-save\b|Historia zmian wag/.test(text) || location.includes("saved=1")) {
+        leaks.push(`${options.method ?? "GET"} ${path}`);
+      }
+    }
+  }
+  return { status: leaks.length === 0 ? 200 : 0, location: leaks.join(", "), text: "" };
+}
+
 function clearSession() {
   jar.clear();
   return request("/");
@@ -136,6 +209,70 @@ const steps = [
   ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
   ["weights screen redirects operator", () => request("/admin/weights"), { status: 302, location: "/dashboard" }],
   ["history screen redirects operator", () => request("/admin/history"), { status: 302, location: "/dashboard" }],
+  ["operator gets an API token", operatorApiSignin, { status: 200, bodyCheck: () => operatorToken !== null }],
+  [
+    "operator reads all six weights through the API",
+    operatorReadsWeights,
+    { status: 200, bodyCheck: () => weightsBefore?.length === WEIGHT_KEYS.length },
+  ],
+  [
+    "operator cannot save weights through the admin form",
+    () =>
+      request("/admin/weights", {
+        method: "POST",
+        form: Object.fromEntries(WEIGHT_KEYS.map((key) => [key, "7"])),
+      }),
+    { status: 302, location: "/dashboard" },
+  ],
+  ["operator reaches no admin screen by a disguised path", probeAdminVariants, { status: 200 }],
+  [
+    "operator API update of a weight changes no row",
+    () => supabaseRequest(`${WEIGHTS_PATH}?key=eq.major`, { method: "PATCH", body: { value: currentValue("major") } }),
+    { status: 200, bodyCheck: noRows },
+  ],
+  [
+    "operator API call of the save function is denied",
+    () =>
+      supabaseRequest("/rest/v1/rpc/update_scoring_weights", {
+        method: "POST",
+        body: Object.fromEntries(WEIGHT_KEYS.map((key) => [`p_${key}`, currentValue(key)])),
+      }),
+    { status: 403, bodyCheck: denied },
+  ],
+  [
+    "operator API insert of a weight is denied",
+    () => supabaseRequest(WEIGHTS_PATH, { method: "POST", body: { key: "major", value: 1 } }),
+    { status: 403, bodyCheck: denied },
+  ],
+  [
+    "operator API delete of weights is denied",
+    () => supabaseRequest(`${WEIGHTS_PATH}?key=eq.none`, { method: "DELETE" }),
+    { status: 403, bodyCheck: denied },
+  ],
+  [
+    "operator API read of the history returns nothing",
+    () => supabaseRequest("/rest/v1/scoring_weight_changes?select=*"),
+    { status: 200, bodyCheck: noRows },
+  ],
+  [
+    "operator API insert into the history is denied",
+    () =>
+      supabaseRequest("/rest/v1/scoring_weight_changes", {
+        method: "POST",
+        body: { key: "major", old_value: 1, new_value: 1, account: "operator" },
+      }),
+    { status: 403, bodyCheck: denied },
+  ],
+  [
+    "anonymous API read of weights is denied",
+    () => supabaseRequest(`${WEIGHTS_PATH}?select=*`, { token: null }),
+    { status: 401, bodyCheck: denied },
+  ],
+  [
+    "weights are unchanged after the operator attempts",
+    readWeightRows,
+    { status: 200, bodyCheck: (text) => JSON.stringify(JSON.parse(text)) === JSON.stringify(weightsBefore) },
+  ],
   [
     "dashboard ranks uploaded csv",
     () =>

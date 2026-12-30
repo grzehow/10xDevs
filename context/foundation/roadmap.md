@@ -9,7 +9,7 @@ main_goal: speed
 top_blocker: time
 milestone_id: mvp-priority-flow
 milestone_seq: 1
-milestone_status: open
+milestone_status: done
 ---
 
 # Roadmap: NOC Priority
@@ -21,7 +21,7 @@ milestone_status: open
 
 ## Milestone
 
-**M-01: Pełny przepływ priorytetyzacji** — Status: open
+**M-01: Pełny przepływ priorytetyzacji** — Status: done
 
 - **Intent:** Operator wgrywa plik CSV i dostaje uszeregowaną, wytłumaczalną listę zgłoszeń, a administrator widzi i koryguje wagi reguły z zapisem zmian. To całość pierwszej wersji z PRD — wszystkie dziesięć wymagań koniecznych.
 - **Source materials:** `context/foundation/prd.md` (v1)
@@ -179,15 +179,15 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 
 ## Backlog Handoff
 
-| Roadmap ID | Change ID                 | Suggested issue title                                    | Ready for `/10x-plan` | Notes                                           |
-| ---------- | ------------------------- | -------------------------------------------------------- | --------------------- | ----------------------------------------------- |
-| F-01       | shared-accounts-and-roles | Dwa wspólne konta, usunięcie rejestracji, rola w żądaniu | done                  | #1 · Zaimplementowane w PR #8; czeka na merge   |
-| F-02       | persisted-weights         | Trwałe wagi reguły priorytetu z politykami RLS           | no                    | #2 · Czeka na merge F-01 (PR #8)                |
-| S-01       | csv-upload-ranked-list    | Wgranie CSV i lista uszeregowana po priorytecie          | no                    | #3 · Gwiazda przewodnia; czeka na F-01, F-02    |
-| S-02       | score-breakdown           | Rozbicie wyniku po rozwinięciu pozycji                   | no                    | #4 · Czeka na S-01                              |
-| S-03       | csv-error-messages        | Czytelne komunikaty dla niepoprawnego pliku CSV          | no                    | #5 · Czeka na S-01                              |
-| S-04       | weights-admin             | Podgląd i edycja wag z konta administracyjnego           | no                    | #6 · Czeka na F-02; może iść równolegle do S-01 |
-| S-05       | weight-change-history     | Historia zmian wag                                       | no                    | #7 · Czeka na S-04                              |
+| Roadmap ID | Change ID                 | Suggested issue title                                    | Ready for `/10x-plan` | Notes          |
+| ---------- | ------------------------- | -------------------------------------------------------- | --------------------- | -------------- |
+| F-01       | shared-accounts-and-roles | Dwa wspólne konta, usunięcie rejestracji, rola w żądaniu | done                  | #1 · Zamknięte |
+| F-02       | persisted-weights         | Trwałe wagi reguły priorytetu z politykami RLS           | done                  | #2 · Zamknięte |
+| S-01       | csv-upload-ranked-list    | Wgranie CSV i lista uszeregowana po priorytecie          | done                  | #3 · Zamknięte |
+| S-02       | score-breakdown           | Rozbicie wyniku po rozwinięciu pozycji                   | done                  | #4 · Zamknięte |
+| S-03       | csv-error-messages        | Czytelne komunikaty dla niepoprawnego pliku CSV          | done                  | #5 · Zamknięte |
+| S-04       | weights-admin             | Podgląd i edycja wag z konta administracyjnego           | done                  | #6 · Zamknięte |
+| S-05       | weight-change-history     | Historia zmian wag                                       | done                  | #7 · Zamknięte |
 
 ## Open Roadmap Questions
 
@@ -209,7 +209,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 
 ## Milestone History
 
-(Pusta — M-01 jest pierwszym kamieniem milowym.)
+- **M-01: Pełny przepływ priorytetyzacji** (`mvp-priority-flow`) — closed 2026-12-30. Operator wgrywa CSV i dostaje uszeregowaną, wytłumaczalną listę; administrator zmienia wagi i widzi historię zmian.
 
 ## Done
 

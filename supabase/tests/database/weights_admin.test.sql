@@ -4,7 +4,7 @@
 -- so earlier assertions can count rows exactly. The file rolls back, so changed weights never leak.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(37);
 
 -- Admin: column grant and atomic save
 set local role authenticated;
@@ -43,6 +43,12 @@ select throws_ok(
      values ('major', 1, 2, 'admin') $$,
   '42501', null, 'admin: insert into history denied');
 
+-- History is append-only for everyone who signs in, the admin included
+select throws_ok($$ update public.scoring_weight_changes set new_value = 1 $$, '42501', null,
+  'admin: update of history denied');
+select throws_ok($$ delete from public.scoring_weight_changes $$, '42501', null,
+  'admin: delete of history denied');
+
 -- Operator: no history, no writes, no save
 set local request.jwt.claims = '{"role":"authenticated","app_metadata":{"role":"operator"}}';
 
@@ -58,6 +64,19 @@ select results_eq(
   $$ values ('critical'::text, 15.0::numeric), ('customer', 3.0), ('major', 12.0),
             ('minor', 5.0), ('service', 1.0), ('warning', 1.0) $$,
   'operator rpc: changes nothing');
+
+select throws_ok($$ update public.scoring_weight_changes set new_value = 1 $$, '42501', null,
+  'operator: update of history denied');
+select throws_ok($$ delete from public.scoring_weight_changes $$, '42501', null,
+  'operator: delete of history denied');
+
+-- user_metadata is writable by its own user, so a role claimed there must grant nothing
+set local request.jwt.claims =
+  '{"role":"authenticated","app_metadata":{"role":"operator"},"user_metadata":{"role":"admin"}}';
+select throws_ok($$ select public.update_scoring_weights(2, 6, 13, 16, 4, 2) $$, '42501', null,
+  'operator claiming admin in user_metadata: rpc denied');
+select is_empty($$ select * from public.scoring_weight_changes $$,
+  'operator claiming admin in user_metadata: history sees nothing');
 
 -- Anon: no privileges at all
 set local role anon;
