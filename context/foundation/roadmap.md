@@ -54,7 +54,7 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 | ID   | Change ID                 | Outcome (user can …)                                                  | Prerequisites | PRD refs                       | Status      |
 | ---- | ------------------------- | --------------------------------------------------------------------- | ------------- | ------------------------------ | ----------- |
 | F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | in-progress |
-| F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | in-progress |
+| F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | done        |
 | S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | done        |
 | S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | in-progress |
 | S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | done        |
@@ -111,7 +111,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Zakres trzymany na jednej tabeli wag z zasianymi wartościami — historia zmian wchodzi dopiero z S-04, które jej potrzebuje. Gdyby wagi zostały stałymi w kodzie na czas S-01, FR-009 wymagałoby później przepisania liczenia wyniku.
-- **Status:** in-progress
+- **Status:** done
 
 ## Slices
 
@@ -218,3 +218,4 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **S-05: Administrator może zobaczyć historię zmian wag — co zostało zmienione i kiedy, ze wskazaniem konta administracyjnego, nie osoby.** — Archived 2026-12-30 → `context/archive/2026-12-30-weight-change-history/`. Lesson: —.
 - **S-03: Operator może wgrać plik z brakującą kolumną, pustą komórką lub złym separatorem i zobaczyć komunikat nazywający problem, a potem wgrać poprawiony plik bez ponownego logowania.** — Archived 2026-12-30 → `context/archive/2026-12-29-csv-error-messages/`. Lesson: —.
 - **S-01: Operator może wgrać plik CSV ze zgłoszeniami i zobaczyć je jako listę uszeregowaną malejąco po wyliczonym priorytecie, z wynikiem i pozycją przy każdym zgłoszeniu.** — Archived 2026-12-30 → `context/archive/2026-09-30-csv-upload-ranked-list/`. Lesson: —.
+- **F-02: (foundation) wagi krytyczności i mnożniki dla klientów i usług są zapisane w bazie z wartościami startowymi z PRD, czytane przez aplikację przy liczeniu wyniku, a polityki RLS pozwalają kontu operatorskiemu tylko je czytać (do liczenia wyniku), a zmieniać — wyłącznie kontu administracyjnemu.** — Archived 2026-12-30 → `context/archive/2026-09-29-persisted-weights/`. Lesson: —.
