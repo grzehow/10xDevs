@@ -53,7 +53,7 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 
 | ID   | Change ID                 | Outcome (user can …)                                                  | Prerequisites | PRD refs                       | Status      |
 | ---- | ------------------------- | --------------------------------------------------------------------- | ------------- | ------------------------------ | ----------- |
-| F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | in-progress |
+| F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | done        |
 | F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | done        |
 | S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | done        |
 | S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | done        |
@@ -98,7 +98,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** — (rozstrzygnięte: CI zasiewa oba konta z `supabase/seed.sql` w lokalnym Supabase, bez sekretów w GitHub Actions; w projekcie chmurowym konta założono ręcznie, a smoke dostaje hasło przez `SMOKE_EMAIL` / `SMOKE_PASSWORD`).
 - **Risk:** `scripts/smoke.mjs` i zadanie `smoke` w CI zakładają dziś `/api/auth/signup`; usunięcie rejestracji bez przepisania skryptu w tej samej zmianie wywala CI. Idzie pierwsze, bo bez rozdziału rol nie da się zweryfikować ani jednego wymagania dostępowego.
-- **Status:** in-progress (zaimplementowane w PR #8, CI `ci` i `smoke` zielone; czeka na merge i `/10x-archive`)
+- **Status:** done
 
 ### F-02: Wagi reguły trwałe, z RLS pod rozdział kont
 
@@ -220,3 +220,4 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **S-01: Operator może wgrać plik CSV ze zgłoszeniami i zobaczyć je jako listę uszeregowaną malejąco po wyliczonym priorytecie, z wynikiem i pozycją przy każdym zgłoszeniu.** — Archived 2026-12-30 → `context/archive/2026-09-30-csv-upload-ranked-list/`. Lesson: —.
 - **F-02: (foundation) wagi krytyczności i mnożniki dla klientów i usług są zapisane w bazie z wartościami startowymi z PRD, czytane przez aplikację przy liczeniu wyniku, a polityki RLS pozwalają kontu operatorskiemu tylko je czytać (do liczenia wyniku), a zmieniać — wyłącznie kontu administracyjnemu.** — Archived 2026-12-30 → `context/archive/2026-09-29-persisted-weights/`. Lesson: —.
 - **S-02: Operator może rozwinąć wybraną pozycję listy i zobaczyć trzy składniki jej wyniku — krytyczność, liczbę dotkniętych klientów i liczbę dotkniętych usług — przy czym lista zwinięta zostaje zwięzła.** — Archived 2026-12-30 → `context/archive/2026-10-05-score-breakdown/`. Lesson: —.
+- **F-01: (foundation) konto operatorskie i administracyjne istnieją jako konta ustalone z góry, rejestracji nie da się już wywołać, a rola zalogowanego konta jest dostępna przy obsłudze żądania.** — Archived 2026-12-30 → `context/archive/2026-09-29-shared-accounts-and-roles/`. Lesson: —.
