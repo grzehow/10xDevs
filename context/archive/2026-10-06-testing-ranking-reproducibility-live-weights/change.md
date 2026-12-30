@@ -1,10 +1,10 @@
 ---
 change_id: testing-ranking-reproducibility-live-weights
 title: Test rollout phase 2 — ranking reproducibility and live weights
-status: impl_reviewed
+status: archived
 created: 2026-10-06
-updated: 2026-10-26
-archived_at: null
+updated: 2026-12-30
+archived_at: 2026-12-30T13:04:34Z
 ---
 
 ## Notes

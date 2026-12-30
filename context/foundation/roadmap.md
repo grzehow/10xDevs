@@ -51,15 +51,15 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 
 ## At a glance
 
-| ID   | Change ID                 | Outcome (user can …)                                                  | Prerequisites | PRD refs                       | Status      |
-| ---- | ------------------------- | --------------------------------------------------------------------- | ------------- | ------------------------------ | ----------- |
-| F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | in-progress |
-| F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | in-progress |
-| S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | in-progress |
-| S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | in-progress |
-| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | in-progress |
-| S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | in-progress |
-| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | done        |
+| ID   | Change ID                 | Outcome (user can …)                                                  | Prerequisites | PRD refs                       | Status |
+| ---- | ------------------------- | --------------------------------------------------------------------- | ------------- | ------------------------------ | ------ |
+| F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | done   |
+| F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | done   |
+| S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | done   |
+| S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | done   |
+| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | done   |
+| S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | done   |
+| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | done   |
 
 ## Streams
 
@@ -98,7 +98,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** — (rozstrzygnięte: CI zasiewa oba konta z `supabase/seed.sql` w lokalnym Supabase, bez sekretów w GitHub Actions; w projekcie chmurowym konta założono ręcznie, a smoke dostaje hasło przez `SMOKE_EMAIL` / `SMOKE_PASSWORD`).
 - **Risk:** `scripts/smoke.mjs` i zadanie `smoke` w CI zakładają dziś `/api/auth/signup`; usunięcie rejestracji bez przepisania skryptu w tej samej zmianie wywala CI. Idzie pierwsze, bo bez rozdziału rol nie da się zweryfikować ani jednego wymagania dostępowego.
-- **Status:** in-progress (zaimplementowane w PR #8, CI `ci` i `smoke` zielone; czeka na merge i `/10x-archive`)
+- **Status:** done
 
 ### F-02: Wagi reguły trwałe, z RLS pod rozdział kont
 
@@ -111,7 +111,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Zakres trzymany na jednej tabeli wag z zasianymi wartościami — historia zmian wchodzi dopiero z S-04, które jej potrzebuje. Gdyby wagi zostały stałymi w kodzie na czas S-01, FR-009 wymagałoby później przepisania liczenia wyniku.
-- **Status:** in-progress
+- **Status:** done
 
 ## Slices
 
@@ -125,7 +125,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Kolumny w pliku idą w kolejności `ticket_id, severity, number_of_customers, number_of_services` — klienci **przed** usługami; przestawienie ich nie wywoła błędu, tylko po cichu zmieni każdy wynik. Remisy muszą rozstrzygać się wyższą krytycznością, inaczej wracamy do paraliżu decyzyjnego przy równych wynikach. Idzie pierwsze wśród slice'ów, bo jest gwiazdą przewodnią.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-02: Operator rozwija pozycję i widzi rozbicie wyniku
 
@@ -137,7 +137,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** To slice, który realizuje guardrail wytłumaczalności — bez niego operator nie sprawdzi, czy ranking ma sens. Pokusa, żeby pokazać rozbicie od razu przy każdej pozycji, robi ścianę danych dokładnie wtedy, gdy operator ma najmniej czasu; PRD rozstrzygnęło to na rzecz rozwijania.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-03: Operator dostaje czytelny komunikat przy niepoprawnym pliku
 
@@ -150,7 +150,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Unknowns:**
   - Które przypadki niepoprawnego pliku dostają własny komunikat, a które wspólny — brakująca kolumna, pusta komórka, zły separator, nieznana wartość `severity`, plik pusty? — Owner: user. Block: no.
 - **Risk:** Częściowe wgranie jest groźniejsze niż odrzucenie całego pliku — operator mógłby uszeregować niepełną kolejkę, nie wiedząc o tym. Obsługa błędnych plików to praca bez końca, więc zakres trzeba domknąć na przypadkach z US-02.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-04: Administrator widzi i zmienia wagi reguły
 
@@ -163,7 +163,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Unknowns:**
   - Czy wagi mają ograniczony zakres wpisywanych wartości (np. nieujemne, górny limit)? PRD rozważyło brak walidacji i zostawiło FR bez zmian — warto potwierdzić przed planowaniem. — Owner: user. Block: no.
 - **Risk:** Zmiana wagi w trakcie awarii przestawiłaby ranking pod operatorem, który już zaczął pracę — dlatego zmiana obowiązuje od następnego wgrania, nie natychmiast. Konto operatorskie czyta wagi tylko do liczenia wyniku i nie może ich zapisać; to RLS z F-02, nie ukrycie przycisku w interfejsie. Zapis wag wymaga nowej migracji z ograniczeniem `check (value >= 0 and value <> 'NaN' and value <> 'Infinity')` — `numeric` przyjmuje NaN, które sortuje się ponad każdą liczbę i psuje odtwarzalność rankingu. Ta sama migracja zawęża uprawnienie do `grant update (value)`, żeby klucza wagi nie dało się zmienić. Ten slice zapisuje wiersze historii, które S-05 tylko wyświetla.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-05: Administrator widzi historię zmian wag
 
@@ -216,3 +216,9 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 (Pusta na pierwszej generacji. `/10x-archive` dopisuje tu pozycję i przestawia status na `done`, gdy zmiana o pasującym `Change ID` zostaje zarchiwizowana.)
 
 - **S-05: Administrator może zobaczyć historię zmian wag — co zostało zmienione i kiedy, ze wskazaniem konta administracyjnego, nie osoby.** — Archived 2026-12-30 → `context/archive/2026-12-30-weight-change-history/`. Lesson: —.
+- **S-03: Operator może wgrać plik z brakującą kolumną, pustą komórką lub złym separatorem i zobaczyć komunikat nazywający problem, a potem wgrać poprawiony plik bez ponownego logowania.** — Archived 2026-12-30 → `context/archive/2026-12-29-csv-error-messages/`. Lesson: —.
+- **S-01: Operator może wgrać plik CSV ze zgłoszeniami i zobaczyć je jako listę uszeregowaną malejąco po wyliczonym priorytecie, z wynikiem i pozycją przy każdym zgłoszeniu.** — Archived 2026-12-30 → `context/archive/2026-09-30-csv-upload-ranked-list/`. Lesson: —.
+- **F-02: (foundation) wagi krytyczności i mnożniki dla klientów i usług są zapisane w bazie z wartościami startowymi z PRD, czytane przez aplikację przy liczeniu wyniku, a polityki RLS pozwalają kontu operatorskiemu tylko je czytać (do liczenia wyniku), a zmieniać — wyłącznie kontu administracyjnemu.** — Archived 2026-12-30 → `context/archive/2026-09-29-persisted-weights/`. Lesson: —.
+- **S-02: Operator może rozwinąć wybraną pozycję listy i zobaczyć trzy składniki jej wyniku — krytyczność, liczbę dotkniętych klientów i liczbę dotkniętych usług — przy czym lista zwinięta zostaje zwięzła.** — Archived 2026-12-30 → `context/archive/2026-10-05-score-breakdown/`. Lesson: —.
+- **F-01: (foundation) konto operatorskie i administracyjne istnieją jako konta ustalone z góry, rejestracji nie da się już wywołać, a rola zalogowanego konta jest dostępna przy obsłudze żądania.** — Archived 2026-12-30 → `context/archive/2026-09-29-shared-accounts-and-roles/`. Lesson: —.
+- **S-04: Administrator może zobaczyć obowiązujące wagi krytyczności oraz mnożniki dla liczby klientów i usług, zmienić wybraną wagę i zapisać ją tak, że obowiązuje przy kolejnym wgraniu pliku, także po restarcie aplikacji, a zmiana zostaje odnotowana.** — Archived 2026-12-30 → `context/archive/2026-10-05-weights-admin/`. Lesson: —.

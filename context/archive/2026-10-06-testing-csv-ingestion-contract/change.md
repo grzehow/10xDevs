@@ -1,10 +1,10 @@
 ---
 change_id: testing-csv-ingestion-contract
 title: Test rollout phase 1 — CSV ingestion contract
-status: impl_reviewed
+status: archived
 created: 2026-10-06
-updated: 2026-10-06
-archived_at: null
+updated: 2026-12-30
+archived_at: 2026-12-30T13:04:34Z
 ---
 
 ## Notes
