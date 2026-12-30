@@ -1,10 +1,10 @@
 ---
 change_id: shared-accounts-and-roles
 title: Shared accounts and roles
-status: impl_reviewed
+status: archived
 created: 2026-09-29
 updated: 2026-12-30
-archived_at: null
+archived_at: 2026-12-30T13:04:34Z
 ---
 
 ## Notes
