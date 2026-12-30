@@ -52,7 +52,17 @@ const WEIGHT_KEYS = ["warning", "minor", "major", "critical", "customer", "servi
 // be restored byte for byte. Stays null if the read fails.
 let original = null;
 
+// The time of the newest history entry before the first write ("" for an empty history), so that an entry left by an
+// earlier run cannot pass for this run's restore. Stays null if the history was not read.
+let newestBefore = null;
+
+// Everything from the first history entry on, and the time that entry shows.
+const newestSave = (text) => text.split(/<li[^>]*?\sdata-save\b/)[1] ?? "";
+const saveTime = (entry) => /<time[^>]*\sdatetime="([^"]*)"/.exec(entry)?.[1] ?? "";
+
 async function readWeights() {
+  const history = await request("/admin/history");
+  newestBefore = history.status === 200 ? saveTime(newestSave(history.text)) : null;
   const response = await request("/admin/weights");
   const found = {};
   for (const key of WEIGHT_KEYS) {
@@ -81,8 +91,10 @@ function newestSaveShowsRestore(text) {
     .map(([key, saved]) => [key, Number(original[key].replace(",", ".")), saved])
     .filter(([, before, saved]) => before !== saved);
   if (changed.length === 0) return true;
-  const newest = text.split(/<li[^>]*?\sdata-save\b/)[1] ?? "";
+  const newest = newestSave(text);
   return (
+    newestBefore !== null &&
+    saveTime(newest) !== newestBefore &&
     /^[^>]*data-account="admin"/.test(newest) &&
     changed.every(([key, before]) => new RegExp(`<li[^>]*data-weight="${key}"[^>]*data-new="${before}"`).test(newest))
   );

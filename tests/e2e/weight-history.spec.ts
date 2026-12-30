@@ -5,6 +5,8 @@
 //
 // The admin test WRITES to the database the app points at (locally: the cloud project). It puts the weight back, but the
 // two history rows stay. A run killed before the clean-up leaves the service multiplier changed.
+// Never run it twice at once against one database (--repeat-each, two machines) or alongside smoke: the runs can restore
+// each other's values. After an aborted or overlapping run, check the weights screen.
 import { test, expect, type Page } from "@playwright/test";
 import { adminCredentials, signInThroughUi } from "./helpers";
 
