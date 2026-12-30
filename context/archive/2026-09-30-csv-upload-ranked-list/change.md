@@ -1,10 +1,10 @@
 ---
 change_id: csv-upload-ranked-list
 title: Csv upload ranked list
-status: impl_reviewed
+status: archived
 created: 2026-09-30
-updated: 2026-10-01
-archived_at: null
+updated: 2026-12-30
+archived_at: 2026-12-30T13:04:34Z
 ---
 
 ## Notes
