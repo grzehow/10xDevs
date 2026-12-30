@@ -1,7 +1,7 @@
 ---
 change_id: testing-access-split-api-rls
 title: Test rollout phase 3 — access split at API and RLS
-status: implementing
+status: implemented
 created: 2026-12-30
 updated: 2026-12-30
 ---

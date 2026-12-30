@@ -72,7 +72,7 @@ orchestrator updates Status as artifacts appear on disk.
 | --- | ---------------------------------------- | ----------------------------------------------------------------------------- | ------------- | --------------------------------- | ------------ | -------------------------------------------- |
 | 1   | CSV ingestion contract                   | Prove a bad file is rejected whole and columns map correctly                  | #1, #3, #6    | unit + upload POST (unit + smoke) | complete     | testing-csv-ingestion-contract               |
 | 2   | Ranking reproducibility and live weights | Prove byte-identical ordering and that saved weights apply on the next upload | #2, #5        | unit + integration                | complete     | testing-ranking-reproducibility-live-weights |
-| 3   | Access split at API and RLS              | Prove the operator cannot reach or write anything admin-only                  | #4            | pgTAP + API integration           | implementing | testing-access-split-api-rls                 |
+| 3   | Access split at API and RLS              | Prove the operator cannot reach or write anything admin-only                  | #4            | pgTAP + API integration           | complete    | testing-access-split-api-rls                 |
 
 Status vocabulary: `not started` → `change opened` → `researched` → `planned` → `implementing` → `complete`.
 

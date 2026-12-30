@@ -9,5 +9,5 @@
 
 - [x] 1 Smoke steps (operator part run locally against the cloud project; fails when `ADMIN_ROUTES` is emptied)
 - [x] 2.1 Unit test in `session.test.ts`
-- [ ] 2.2 pgTAP assertions pass in CI (no Docker locally)
+- [x] 2.2 pgTAP assertions pass in CI (PR #26)
 - [x] 3 Docs
