@@ -3,7 +3,7 @@ project: "NOC Priority"
 version: 1
 status: draft
 created: 2026-09-28
-updated: 2026-12-29
+updated: 2026-12-30
 prd_version: 1
 main_goal: speed
 top_blocker: time
@@ -59,7 +59,7 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 | S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | in-progress |
 | S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | in-progress |
 | S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | in-progress |
-| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | proposed    |
+| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | in-progress |
 
 ## Streams
 
@@ -175,7 +175,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Historia bez zapisanej zmiany to pusty ekran, dlatego idzie po S-04, nie przed. Ślad dotyczy konta i czasu — wskazanie osoby byłoby audytem personalnym, który PRD wyklucza. Ostatni w kolejności wśród wymagań koniecznych: jest wymagany, ale nie blokuje niczego innego.
-- **Status:** proposed
+- **Status:** in-progress
 
 ## Backlog Handoff
 
