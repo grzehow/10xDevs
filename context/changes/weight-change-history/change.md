@@ -1,7 +1,7 @@
 ---
 change_id: weight-change-history
 title: Weight change history
-status: implementing
+status: implemented
 created: 2026-12-30
 updated: 2026-12-30
 archived_at: null
