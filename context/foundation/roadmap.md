@@ -57,7 +57,7 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 | F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | in-progress |
 | S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | in-progress |
 | S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | in-progress |
-| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | in-progress |
+| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | done        |
 | S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | in-progress |
 | S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | done        |
 
@@ -150,7 +150,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Unknowns:**
   - Które przypadki niepoprawnego pliku dostają własny komunikat, a które wspólny — brakująca kolumna, pusta komórka, zły separator, nieznana wartość `severity`, plik pusty? — Owner: user. Block: no.
 - **Risk:** Częściowe wgranie jest groźniejsze niż odrzucenie całego pliku — operator mógłby uszeregować niepełną kolejkę, nie wiedząc o tym. Obsługa błędnych plików to praca bez końca, więc zakres trzeba domknąć na przypadkach z US-02.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-04: Administrator widzi i zmienia wagi reguły
 
@@ -216,3 +216,4 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 (Pusta na pierwszej generacji. `/10x-archive` dopisuje tu pozycję i przestawia status na `done`, gdy zmiana o pasującym `Change ID` zostaje zarchiwizowana.)
 
 - **S-05: Administrator może zobaczyć historię zmian wag — co zostało zmienione i kiedy, ze wskazaniem konta administracyjnego, nie osoby.** — Archived 2026-12-30 → `context/archive/2026-12-30-weight-change-history/`. Lesson: —.
+- **S-03: Operator może wgrać plik z brakującą kolumną, pustą komórką lub złym separatorem i zobaczyć komunikat nazywający problem, a potem wgrać poprawiony plik bez ponownego logowania.** — Archived 2026-12-30 → `context/archive/2026-12-29-csv-error-messages/`. Lesson: —.
