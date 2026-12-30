@@ -120,9 +120,14 @@ const saved = Astro.url.searchParams.get("saved") === "1";
           </button>
         </form>
       )}
-      <a href="/dashboard" class="mt-6 inline-block text-sm text-blue-100/80 underline hover:text-white">
-        Wróć do panelu
-      </a>
+      <div class="mt-6 flex justify-between gap-3 text-sm text-blue-100/80">
+        <a href="/dashboard" class="underline hover:text-white">
+          Wróć do panelu
+        </a>
+        <a href="/admin/history" class="underline hover:text-white">
+          Historia zmian
+        </a>
+      </div>
     </div>
   </div>
 </Layout>

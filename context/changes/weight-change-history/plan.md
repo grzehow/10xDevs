@@ -236,21 +236,21 @@ None. The `20261005120000_weights_admin.sql` migration must already be applied t
 
 #### Automated
 
-- [x] 1.1 Unit tests pass, including the new history tests: `npm test`
-- [x] 1.2 Type check passes: `npx astro sync && npx astro check`
-- [x] 1.3 Lint passes: `npm run lint`
+- [x] 1.1 Unit tests pass, including the new history tests: `npm test` — dccc495
+- [x] 1.2 Type check passes: `npx astro sync && npx astro check` — dccc495
+- [x] 1.3 Lint passes: `npm run lint` — dccc495
 
 ### Phase 2: History screen
 
 #### Automated
 
-- [ ] 2.1 Full check passes: `npx astro sync && npm run lint && npm test && npx astro check && npm run build`
+- [x] 2.1 Full check passes: `npx astro sync && npm run lint && npm test && npx astro check && npm run build`
 
 #### Manual
 
 - [ ] 2.2 CI `smoke` job passes on the pull request
-- [ ] 2.3 Admin saves three weights and sees one new entry with three `old → new` lines and the correct Polish local time
-- [ ] 2.4 The history link works from the weights screen, and both back links work
+- [x] 2.3 Admin saves three weights and sees one new entry with three `old → new` lines and the correct Polish local time
+- [x] 2.4 The history link works from the weights screen, and both back links work
 
 ### Phase 3: Browser test
 
