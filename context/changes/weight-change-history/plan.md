@@ -248,7 +248,7 @@ None. The `20261005120000_weights_admin.sql` migration must already be applied t
 
 #### Manual
 
-- [ ] 2.2 CI `smoke` job passes on the pull request
+- [x] 2.2 CI `smoke` job passes on the pull request — 38a5147
 - [x] 2.3 Admin saves three weights and sees one new entry with three `old → new` lines and the correct Polish local time — 38a5147
 - [x] 2.4 The history link works from the weights screen, and both back links work — 38a5147
 
@@ -256,10 +256,10 @@ None. The `20261005120000_weights_admin.sql` migration must already be applied t
 
 #### Automated
 
-- [x] 3.1 New spec passes: `npx playwright test tests/e2e/weight-history.spec.ts`
-- [x] 3.2 Whole suite passes: `npx playwright test`
-- [x] 3.3 Lint passes: `npm run lint`
+- [x] 3.1 New spec passes: `npx playwright test tests/e2e/weight-history.spec.ts` — 245b077
+- [x] 3.2 Whole suite passes: `npx playwright test` — 245b077
+- [x] 3.3 Lint passes: `npm run lint` — 245b077
 
 #### Manual
 
-- [x] 3.4 After the run, the weights screen shows the same values as before it
+- [x] 3.4 After the run, the weights screen shows the same values as before it — 245b077
