@@ -4,6 +4,10 @@ Platforma: Cloudflare Workers (Static Assets). Podstawa: `context/foundation/inf
 
 **Wdrożone 2026-09-25: <https://noc-priority.grzeho.workers.dev>** — aktywna wersja `786e08d4-b6fe-4a2d-8511-b13481806729`.
 
+> **Zapis historyczny pierwszego wdrożenia.** Od tego czasu: rejestracja została usunięta, konta operatora i admina
+> istnieją, migracje są zastosowane, a każdy merge do `master` wdraża Cloudflare Workers Builds. Sekcje „Poza zakresem”
+> i „Znane luki” opisują stan z 2026-09-25. Aktualne zasady: `AGENTS.md` i `README.md`.
+
 Legenda: `[x]` zrobione · `[ ]` do zrobienia · `[~]` w toku · `[-]` świadomie pominięte
 
 ## Postęp
@@ -30,7 +34,7 @@ Decyzje dla tego wdrożenia: plan **Free** (nie Paid), sekrety wgrane z lokalneg
 ## Faza 0 — przygotowanie `[x]`
 
 - [x] `wrangler.jsonc` ma `"name": "noc-priority"` — zacommitowane (krok 1 z „Getting Started").
-- [x] Uwierzytelnienie: konto `grzeho@poczta.onet.pl`, account ID `bdae13d537f5afd7f92714ea74e079ab`; token ma
+- [x] Uwierzytelnienie: konto Cloudflare właściciela projektu; token ma
       `workers (write)` i `workers_scripts (write)` (krok 2).
 - [x] Walidacja lokalna: `npx astro sync`, `npm run lint`, `npx astro check` (30 plików, 0 błędów), `npm run build` (krok 3).
 - [x] Cloud Supabase `xcaomlazjuveswiormeq.supabase.co` odpowiada 401 na `/auth/v1/health` — projekt nie jest uśpiony.
@@ -94,12 +98,12 @@ ze statyczną treścią). Upgrade to jedno kliknięcie w dashboardzie, bez zmian
 ## Poza zakresem tego wdrożenia
 
 - [-] **`npm run smoke` na produkcji.** `scripts/smoke.mjs` generuje `smoke-<timestamp>@example.com` i woła
-      `/api/auth/signup`, czyli zapisałby śmieciowe konto do cloudowego Supabase. Skrypt nie ma filtra pozwalającego
-      pominąć ten krok. Zostaje jako check lokalny i w CI.
+  `/api/auth/signup`, czyli zapisałby śmieciowe konto do cloudowego Supabase. Skrypt nie ma filtra pozwalającego
+  pominąć ten krok. Zostaje jako check lokalny i w CI.
 - [-] **Cloudflare Access.** Hostname `*.workers.dev` jest publiczny; wystawiona jest tylko strona logowania
-      (ryzyko H/L w rejestrze).
+  (ryzyko H/L w rejestrze).
 - [-] **Zmiany w CI.** `.github/workflows/ci.yml` nie ma joba deployu i tak zostaje — wdrożenie jest ręczne, zgodnie z
-      `infrastructure.md`.
+  `infrastructure.md`.
 
 ## Znane luki po wdrożeniu (osobne zadania)
 
