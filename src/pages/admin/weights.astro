@@ -4,20 +4,12 @@ import { createClient } from "@/lib/supabase";
 import { logError } from "@/lib/log";
 import { WEIGHT_KEYS, type WeightKey } from "@/lib/ranking";
 import { parseWeightsForm } from "@/lib/weights-form";
+import { WEIGHT_LABELS } from "@/lib/weight-labels";
 import { readWeights } from "@/lib/weights-load";
 import { cn } from "@/lib/utils";
 
 const LOAD_ERROR = "Nie udało się wczytać wag reguły. Spróbuj ponownie za chwilę.";
 const SAVE_ERROR = "Nie udało się zapisać wag. Spróbuj ponownie za chwilę.";
-
-const LABELS: Record<WeightKey, string> = {
-  warning: "Waga: ostrzeżenie (warning)",
-  minor: "Waga: drobna (minor)",
-  major: "Waga: poważna (major)",
-  critical: "Waga: krytyczna (critical)",
-  customer: "Mnożnik za każdego klienta",
-  service: "Mnożnik za każdą usługę",
-};
 
 const numberFormat = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2, useGrouping: false });
 
@@ -96,7 +88,7 @@ const saved = Astro.url.searchParams.get("saved") === "1";
           {WEIGHT_KEYS.map((key) => (
             <div class="flex flex-col gap-1">
               <label for={key} class="text-sm text-blue-100/80">
-                {LABELS[key]}
+                {WEIGHT_LABELS[key]}
               </label>
               <input
                 id={key}
@@ -128,9 +120,14 @@ const saved = Astro.url.searchParams.get("saved") === "1";
           </button>
         </form>
       )}
-      <a href="/dashboard" class="mt-6 inline-block text-sm text-blue-100/80 underline hover:text-white">
-        Wróć do panelu
-      </a>
+      <div class="mt-6 flex justify-between gap-3 text-sm text-blue-100/80">
+        <a href="/dashboard" class="underline hover:text-white">
+          Wróć do panelu
+        </a>
+        <a href="/admin/history" class="underline hover:text-white">
+          Historia zmian
+        </a>
+      </div>
     </div>
   </div>
 </Layout>
