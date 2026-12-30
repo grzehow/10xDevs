@@ -180,7 +180,9 @@ Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_
 
 ## Deployment
 
-This project deploys to [Cloudflare Workers](https://workers.cloudflare.com/).
+This project deploys to [Cloudflare Workers](https://workers.cloudflare.com/). Every merge to `master` is deployed automatically by Cloudflare Workers Builds (configured in the Cloudflare dashboard, not in this repo).
+
+To deploy by hand instead:
 
 1. Build the project:
 
