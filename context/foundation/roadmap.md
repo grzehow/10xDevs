@@ -59,7 +59,7 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 | S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | in-progress |
 | S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | in-progress |
 | S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | in-progress |
-| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | in-progress |
+| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | done        |
 
 ## Streams
 
@@ -82,7 +82,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Backend / API:** present — trasy plikowe Astro w trybie `server` na adapterze Cloudflare (`src/pages/api/auth/*.ts`).
 - **Data:** absent — klient Supabase podłączony (`src/lib/supabase.ts`), ale katalogu `supabase/migrations/` nie ma; zero tabel, zero RLS.
 - **Auth:** partial — Supabase Auth, trasy sign-in/up/out, ochrona tras przez `PROTECTED_ROUTES` (`src/middleware.ts:4`). Istnieje jednak rejestracja, której PRD zakazuje, a dwóch wspólnych kont nikt nie zasiał.
-- **Deploy / infra:** partial — `wrangler.jsonc` celuje w Cloudflare Workers, CI robi lint/check/build/smoke; wdrożenie jest ręczne (`npx wrangler deploy`), workflow wdrożeniowego nie ma.
+- **Deploy / infra:** partial — `wrangler.jsonc` celuje w Cloudflare Workers, CI robi lint/check/build/smoke; każdy merge do `master` wdraża Cloudflare Workers Builds (konfiguracja w panelu Cloudflare, w repo nie ma workflow wdrożeniowego).
 - **Observability:** partial — `observability.enabled` w `wrangler.jsonc`; w kodzie aplikacji brak biblioteki logowania czy śledzenia błędów.
 
 ## Foundations
@@ -175,7 +175,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Historia bez zapisanej zmiany to pusty ekran, dlatego idzie po S-04, nie przed. Ślad dotyczy konta i czasu — wskazanie osoby byłoby audytem personalnym, który PRD wyklucza. Ostatni w kolejności wśród wymagań koniecznych: jest wymagany, ale nie blokuje niczego innego.
-- **Status:** in-progress
+- **Status:** done
 
 ## Backlog Handoff
 
@@ -191,7 +191,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 
 ## Open Roadmap Questions
 
-1. **Czy wdrożenie na produkcję przed 2026-11-04 zostaje ręczne (`npm run build` + `npx wrangler deploy`), czy potrzebny jest workflow wdrożeniowy?** — Owner: user. Block: nie blokuje żadnego slice'a; dotyczy samego uruchomienia. `tech-stack.md` zakłada automatyczne wdrożenie po merge, a w repo takiego workflow nie ma.
+1. ~~Czy wdrożenie na produkcję zostaje ręczne, czy potrzebny jest workflow wdrożeniowy?~~ **Rozstrzygnięte 2026-12-30:** każdy merge do `master` wdraża automatycznie Cloudflare Workers Builds; workflow w repo nie jest potrzebny. Ręczne `npm run build` + `npx wrangler deploy` pozostaje jako droga zapasowa.
 
 (PRD nie ma nierozstrzygniętych pytań otwartych — to pytanie wyszło z rozpoznania stanu kodu, nie z dokumentu.)
 
@@ -206,7 +206,6 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Konta osobowe i audyt logowań** — Why parked: PRD §Non-Goals; dwa wspólne konta, ślad tylko przy edycji wag.
 - **Wersjonowanie wag i odtwarzanie starszych rankingów** — Why parked: PRD §Non-Goals; historia zmian uznana za wystarczającą.
 - **Biblioteka logowania / śledzenia błędów w aplikacji** — Why parked: cel `speed` i brak wymagania w PRD; `observability` Workers jest włączone, to wystarcza na pierwszą wersję.
-- **Workflow automatycznego wdrożenia** — Why parked: ręczne `npx wrangler deploy` działa; patrz `## Open Roadmap Questions` pkt 1.
 
 ## Milestone History
 
@@ -215,3 +214,5 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 ## Done
 
 (Pusta na pierwszej generacji. `/10x-archive` dopisuje tu pozycję i przestawia status na `done`, gdy zmiana o pasującym `Change ID` zostaje zarchiwizowana.)
+
+- **S-05: Administrator może zobaczyć historię zmian wag — co zostało zmienione i kiedy, ze wskazaniem konta administracyjnego, nie osoby.** — Archived 2026-12-30 → `context/archive/2026-12-30-weight-change-history/`. Lesson: —.
