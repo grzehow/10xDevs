@@ -6,7 +6,8 @@ import { isSessionMissing } from "@/lib/supabase-errors";
 export const POST: APIRoute = async (context) => {
   const supabase = createClient(context.request.headers, context.cookies);
   if (supabase) {
-    const { error } = await supabase.auth.signOut();
+    // The accounts are shared: the default ("global") scope would sign out every colleague too.
+    const { error } = await supabase.auth.signOut({ scope: "local" });
     if (error && !isSessionMissing(error)) {
       logWarn("auth.signout_failed", { route: "/api/auth/signout" }, error);
     }

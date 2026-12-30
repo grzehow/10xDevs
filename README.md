@@ -86,26 +86,20 @@ Requires [Docker](https://www.docker.com/) and ~7 GB RAM.
 cp .env.example .env
 ```
 
-2. Initialize the local Supabase project (creates a `supabase/` config folder):
-
-```bash
-npx supabase init
-```
-
-3. Start the local stack (downloads Docker images on first run):
+2. Start the local stack (downloads Docker images on first run):
 
 ```bash
 npx supabase start
 ```
 
-4. Copy the credentials printed by the CLI into your `.env` and `.dev.vars`:
+3. Copy the credentials printed by the CLI into your `.env` and `.dev.vars`:
 
 ```
 SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_KEY=<anon key from CLI output>
 ```
 
-5. To stop the stack when done:
+4. To stop the stack when done:
 
 ```bash
 npx supabase stop
@@ -113,16 +107,16 @@ npx supabase stop
 
 The local Studio UI is available at `http://localhost:54323`.
 
-The starter uses only Supabase Auth's built-in `auth.users` table. The NOC Priority app adds migrations in `supabase/migrations/` for weights and weight-change history; the two shared accounts come from `supabase/seed.sql` — see `CLAUDE.md`.
+The starter uses only Supabase Auth's built-in `auth.users` table. The NOC Priority app adds migrations in `supabase/migrations/` for weights and weight-change history; the two shared accounts come from `supabase/seed.sql` — see `AGENTS.md`.
 
 ### Using a cloud Supabase project instead
 
 If you prefer to use a hosted Supabase project, add these variables to your `.env` and `.dev.vars` files:
 
-| Variable       | Description                                                |
-| -------------- | ---------------------------------------------------------- |
-| `SUPABASE_URL` | Project URL from Supabase dashboard → Settings → API       |
-| `SUPABASE_KEY` | `anon` public key from Supabase dashboard → Settings → API |
+| Variable       | Description                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SUPABASE_URL` | Project URL from Supabase dashboard → Settings → API                                                                                            |
+| `SUPABASE_KEY` | `anon` or publishable key from Supabase dashboard → Settings → API Keys. Never the secret or `service_role` key: it bypasses row-level security |
 
 ```
 SUPABASE_URL=https://<project-ref>.supabase.co
@@ -158,6 +152,8 @@ There is no signup flow. The app uses two shared accounts, told apart by `app_me
 
 The seed runs only on a fresh stack or on reset — on an already running local stack, run `npx supabase db reset`.
 
+> **Never seed a cloud project.** The passwords above are public. `npx supabase db reset --linked` and `npx supabase db push --include-seed` would create these accounts in the hosted database.
+
 **Cloud:**
 
 1. In the Supabase dashboard go to **Authentication → Users → Add user** and create both users with **Auto Confirm User** checked.
@@ -171,12 +167,13 @@ update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"operato
 
 ### Auth routes
 
-| Route          | Description                                                             |
-| -------------- | ----------------------------------------------------------------------- |
-| `/auth/signin` | Email/password sign-in form                                             |
-| `/dashboard`   | Example protected page (redirects to `/auth/signin` if unauthenticated) |
+| Route          | Description                                                                 |
+| -------------- | --------------------------------------------------------------------------- |
+| `/auth/signin` | Email/password sign-in form                                                 |
+| `/dashboard`   | CSV upload and ranked list (redirects to `/auth/signin` if unauthenticated) |
+| `/admin/*`     | Weights and weight history, admin only (others go to `/dashboard`)          |
 
-Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication.
+Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication, or to `ADMIN_ROUTES` to require the admin account.
 
 ## Deployment
 
@@ -207,10 +204,11 @@ npm run dev            # or: npm run build && npm run preview
 BASE_URL=http://localhost:4321 npm run smoke
 ```
 
-It needs a reachable Supabase instance (local or cloud). It defaults to the seeded operator from `supabase/seed.sql`; against a cloud project pass that project's operator credentials:
+It needs a reachable Supabase instance (local or cloud). It defaults to the seeded operator from `supabase/seed.sql`; against a cloud project pass that project's operator and admin credentials. The admin steps change the weights and put them back, which leaves rows in the weight history:
 
 ```bash
-SMOKE_EMAIL=<operator email> SMOKE_PASSWORD=<operator password> npm run smoke
+SMOKE_EMAIL=<operator email> SMOKE_PASSWORD=<operator password> \
+SMOKE_ADMIN_EMAIL=<admin email> SMOKE_ADMIN_PASSWORD=<admin password> npm run smoke
 ```
 
 > **Note:** this script exists primarily to guard the development of the starter itself — it is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Once you build your own product on top of this starter, add proper tests (unit, integration, end-to-end) suited to your application.
