@@ -51,15 +51,15 @@ składniki, z których powstał. Bez tego wróci do ręcznej analizy.
 
 ## At a glance
 
-| ID   | Change ID                 | Outcome (user can …)                                                  | Prerequisites | PRD refs                       | Status      |
-| ---- | ------------------------- | --------------------------------------------------------------------- | ------------- | ------------------------------ | ----------- |
-| F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | done        |
-| F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | done        |
-| S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | done        |
-| S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | done        |
-| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | done        |
-| S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | in-progress |
-| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | done        |
+| ID   | Change ID                 | Outcome (user can …)                                                  | Prerequisites | PRD refs                       | Status |
+| ---- | ------------------------- | --------------------------------------------------------------------- | ------------- | ------------------------------ | ------ |
+| F-01 | shared-accounts-and-roles | (foundation) dwa wspólne konta z rozdziałem rol, bez rejestracji      | —             | FR-001, FR-007, Access Control | done   |
+| F-02 | persisted-weights         | (foundation) wagi reguły żyją trwale w bazie, z RLS pod rozdział kont | F-01          | FR-009, NFR odtwarzalność      | done   |
+| S-01 | csv-upload-ranked-list    | wgrać CSV i zobaczyć listę uszeregowaną malejąco po priorytecie       | F-01, F-02    | US-01, FR-002, FR-003, FR-004  | done   |
+| S-02 | score-breakdown           | rozwinąć pozycję i zobaczyć trzy składniki jej wyniku                 | S-01          | US-01, FR-005                  | done   |
+| S-03 | csv-error-messages        | dostać czytelny komunikat przy niepoprawnym pliku i wgrać poprawiony  | S-01          | US-02, FR-006                  | done   |
+| S-04 | weights-admin             | zobaczyć obowiązujące wagi i zmienić je tak, że obowiązują trwale     | F-02          | US-03, FR-008, FR-009          | done   |
+| S-05 | weight-change-history     | zobaczyć historię zmian wag — co i kiedy zmieniono                    | S-04          | US-03, FR-010                  | done   |
 
 ## Streams
 
@@ -163,7 +163,7 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **Unknowns:**
   - Czy wagi mają ograniczony zakres wpisywanych wartości (np. nieujemne, górny limit)? PRD rozważyło brak walidacji i zostawiło FR bez zmian — warto potwierdzić przed planowaniem. — Owner: user. Block: no.
 - **Risk:** Zmiana wagi w trakcie awarii przestawiłaby ranking pod operatorem, który już zaczął pracę — dlatego zmiana obowiązuje od następnego wgrania, nie natychmiast. Konto operatorskie czyta wagi tylko do liczenia wyniku i nie może ich zapisać; to RLS z F-02, nie ukrycie przycisku w interfejsie. Zapis wag wymaga nowej migracji z ograniczeniem `check (value >= 0 and value <> 'NaN' and value <> 'Infinity')` — `numeric` przyjmuje NaN, które sortuje się ponad każdą liczbę i psuje odtwarzalność rankingu. Ta sama migracja zawęża uprawnienie do `grant update (value)`, żeby klucza wagi nie dało się zmienić. Ten slice zapisuje wiersze historii, które S-05 tylko wyświetla.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-05: Administrator widzi historię zmian wag
 
@@ -221,3 +221,4 @@ Fundamenty poniżej zakładają, że to istnieje, i **nie** budują tego ponowni
 - **F-02: (foundation) wagi krytyczności i mnożniki dla klientów i usług są zapisane w bazie z wartościami startowymi z PRD, czytane przez aplikację przy liczeniu wyniku, a polityki RLS pozwalają kontu operatorskiemu tylko je czytać (do liczenia wyniku), a zmieniać — wyłącznie kontu administracyjnemu.** — Archived 2026-12-30 → `context/archive/2026-09-29-persisted-weights/`. Lesson: —.
 - **S-02: Operator może rozwinąć wybraną pozycję listy i zobaczyć trzy składniki jej wyniku — krytyczność, liczbę dotkniętych klientów i liczbę dotkniętych usług — przy czym lista zwinięta zostaje zwięzła.** — Archived 2026-12-30 → `context/archive/2026-10-05-score-breakdown/`. Lesson: —.
 - **F-01: (foundation) konto operatorskie i administracyjne istnieją jako konta ustalone z góry, rejestracji nie da się już wywołać, a rola zalogowanego konta jest dostępna przy obsłudze żądania.** — Archived 2026-12-30 → `context/archive/2026-09-29-shared-accounts-and-roles/`. Lesson: —.
+- **S-04: Administrator może zobaczyć obowiązujące wagi krytyczności oraz mnożniki dla liczby klientów i usług, zmienić wybraną wagę i zapisać ją tak, że obowiązuje przy kolejnym wgraniu pliku, także po restarcie aplikacji, a zmiana zostaje odnotowana.** — Archived 2026-12-30 → `context/archive/2026-10-05-weights-admin/`. Lesson: —.
