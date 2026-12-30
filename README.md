@@ -199,6 +199,8 @@ Set `SUPABASE_URL` and `SUPABASE_KEY` as secrets in your Cloudflare dashboard or
 
 `scripts/smoke.mjs` is a dependency-free Node script that walks the whole auth flow (signup endpoint gone, sign-in as the seeded operator, protected page, sign-out) over HTTP. Run it against the dev server or the production preview after dependency upgrades:
 
+It also calls Supabase directly with the operator’s token to check the access split, so it needs `SUPABASE_URL` and `SUPABASE_KEY`. `npm run smoke` loads them from `.env`.
+
 ```bash
 npm run dev            # or: npm run build && npm run preview
 BASE_URL=http://localhost:4321 npm run smoke

@@ -6,7 +6,7 @@
 >
 > Refresh: re-run `/10x-test-plan --refresh` when stale (see §8).
 >
-> Last updated: 2026-10-26
+> Last updated: 2026-12-30
 
 ## 1. Strategy
 
@@ -68,11 +68,11 @@ Each row is a discrete rollout phase that will open its own change folder
 via `/10x-new`. Status moves left-to-right through the values below; the
 orchestrator updates Status as artifacts appear on disk.
 
-| #   | Phase name                               | Goal (one line)                                                               | Risks covered | Test types                        | Status      | Change folder                                |
-| --- | ---------------------------------------- | ----------------------------------------------------------------------------- | ------------- | --------------------------------- | ----------- | -------------------------------------------- |
-| 1   | CSV ingestion contract                   | Prove a bad file is rejected whole and columns map correctly                  | #1, #3, #6    | unit + upload POST (unit + smoke) | complete    | testing-csv-ingestion-contract               |
-| 2   | Ranking reproducibility and live weights | Prove byte-identical ordering and that saved weights apply on the next upload | #2, #5        | unit + integration                | complete    | testing-ranking-reproducibility-live-weights |
-| 3   | Access split at API and RLS              | Prove the operator cannot reach or write anything admin-only                  | #4            | pgTAP + API integration           | not started | —                                            |
+| #   | Phase name                               | Goal (one line)                                                               | Risks covered | Test types                        | Status       | Change folder                                |
+| --- | ---------------------------------------- | ----------------------------------------------------------------------------- | ------------- | --------------------------------- | ------------ | -------------------------------------------- |
+| 1   | CSV ingestion contract                   | Prove a bad file is rejected whole and columns map correctly                  | #1, #3, #6    | unit + upload POST (unit + smoke) | complete     | testing-csv-ingestion-contract               |
+| 2   | Ranking reproducibility and live weights | Prove byte-identical ordering and that saved weights apply on the next upload | #2, #5        | unit + integration                | complete     | testing-ranking-reproducibility-live-weights |
+| 3   | Access split at API and RLS              | Prove the operator cannot reach or write anything admin-only                  | #4            | pgTAP + API integration           | implementing | testing-access-split-api-rls                 |
 
 Status vocabulary: `not started` → `change opened` → `researched` → `planned` → `implementing` → `complete`.
 
@@ -88,7 +88,7 @@ The classic test base for this project. Test-base profile: **sparse** —
 | integration (upload POST) | `node:test` + `scripts/smoke.mjs`     | Node ≥ 22.18 | No upload API route: the upload is a form POST to `/dashboard`. Guards in `src/lib/upload.test.ts`; render rules in smoke (§6.2) |
 | database / RLS            | pgTAP via `supabase test db`          | Supabase CLI | Needs local Supabase (Docker); runs in CI `smoke` job                                                                            |
 | live smoke                | `scripts/smoke.mjs`                   | n/a          | Auth flow + CSV upload + admin weight round-trip; no filter argument                                                             |
-| e2e / browser             | none — not planned                    | —            | Playwright MCP available; adds no signal over API integration for current risks                                                  |
+| e2e / browser             | Playwright Test (`tests/e2e/`)        | 1.66.1       | Run locally, not in CI; see `test-stack.md`                                                                                      |
 
 **Stack grounding tools (current session):**
 
@@ -162,7 +162,11 @@ the relevant rollout phase ships; before that, the sub-section reads
 - **Location**: `supabase/tests/database/<area>.test.sql` (pgTAP).
 - **Reference test**: `supabase/tests/database/weights_admin.test.sql`.
 - **Run**: `supabase test db` (needs local Supabase; otherwise CI only).
-- Operator-denial-at-API pattern: TBD — see §3 Phase 3.
+- **Operator denial at the API**: `scripts/smoke.mjs`, operator section. Sign in to Supabase with the operator's password
+  and call REST directly. Keep the positive control (the operator reads six weights) and end on "weights unchanged".
+  Shape every write so it changes nothing even if the rule is broken: current values, a filter matching no row, or a
+  duplicate key. Needs `SUPABASE_URL` and `SUPABASE_KEY`; `npm run smoke` loads them from `.env`.
+- **Admin paths**: add new admin screens to `ADMIN_PATH_VARIANTS` and the two redirect steps in `smoke.mjs`.
 
 ### 6.5 Per-rollout-phase notes
 
@@ -177,6 +181,9 @@ the relevant rollout phase ships; before that, the sub-section reads
   a three-weight admin round-trip (`major`/`customer`/`service` → 12/4/2, expects 30,0) and the `rankUpload`
   no-memoization unit test. No production code changed. Break-check: a module-level weights cache in `upload.ts`
   turns "reads weights on every call" red. The smoke now adds up to 6 `scoring_weight_changes` rows per run (was up to 2).
+- 2026-12-30 Phase 3 (testing-access-split-api-rls): shipped operator POST, disguised-path and direct-API smoke steps,
+  six pgTAP assertions (history append-only, `user_metadata` role) and one `session.test.ts` case. No production code
+  changed. Break-check: an empty `ADMIN_ROUTES` turns 6 smoke steps red; the database still refused the operator's save.
 
 ## 7. What We Deliberately Don't Test
 

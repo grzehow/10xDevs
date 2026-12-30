@@ -137,6 +137,16 @@ void describe("resolveSession", () => {
     assert.ok(!JSON.stringify(warns).includes("operator@example.com"));
   });
 
+  void test("ignores a role in user_metadata, which a user can write for themselves", async () => {
+    const user = { ...userWith({ role: "operator" }), user_metadata: { role: "admin" } };
+    const { value } = await capture(() => resolveSession(client({ data: { user }, error: null })));
+    assert.equal(value.status === "ok" && value.role, "operator");
+
+    const roleless = { ...userWith({}), user_metadata: { role: "admin" } };
+    const rejected = await capture(() => resolveSession(client({ data: { user: roleless }, error: null })));
+    assert.deepEqual(rejected.value, { status: "role-rejected" });
+  });
+
   void test("logs the type of a missing role", async () => {
     const user = userWith({});
     const { value, warns } = await capture(() => resolveSession(client({ data: { user }, error: null })));
