@@ -26,7 +26,7 @@ async function readLine(line: Locator) {
 }
 
 test("ranked list shows rank, id and score, and expanding a row shows its three score components", async ({ page }) => {
-  await page.goto("/dashboard");
+  await page.goto("/");
 
   // Upload through the real form. Nothing is persisted (tickets are never stored), so there is nothing to clean up.
   await page.getByLabel("Wgraj plik CSV").setInputFiles({

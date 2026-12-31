@@ -42,7 +42,7 @@ The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-H
 - File naming splits by kind: components PascalCase (`SignInForm.tsx`, `Banner.astro`), shadcn/ui primitives lowercase (`src/components/ui/button.tsx`), `src/lib/` kebab-case (`config-status.ts`), routes lowercase-kebab.
 - Add shadcn/ui components with `npx shadcn@latest add <name>` (style `new-york`).
 - API routes live at `src/pages/api/<area>/<verb>.ts` and export uppercase handlers typed as `APIRoute`.
-- Route protection is the `PROTECTED_ROUTES` array in `src/middleware.ts`; the resolved user arrives as `context.locals.user`.
+- Route protection is in `src/middleware.ts`: the home page by its matched route (`context.routePattern === "/"`), other paths by prefix in the `PROTECTED_ROUTES` array; the resolved user arrives as `context.locals.user`.
 - Supabase migrations: `supabase/migrations/YYYYMMDDHHmmss_short_description.sql`. Always enable RLS, with granular per-operation, per-role policies.
 - User-facing copy is Polish — see `@src/lib/config-status.ts`.
 - Report failures through `@/lib/log` (`logError` / `logWarn`) and classify Supabase errors with `@/lib/supabase-errors`; never discard a Supabase `{ error }`; never log emails, ticket ids, file contents or weight values.

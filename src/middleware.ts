@@ -4,7 +4,8 @@ import { resolveSession } from "@/lib/session";
 import { serviceUnavailableResponse } from "@/lib/service-unavailable";
 import { createClient } from "@/lib/supabase";
 
-const PROTECTED_ROUTES = ["/dashboard"];
+// Path prefixes. The home page is not listed: as a prefix "/" would match every path, sign-in included.
+const PROTECTED_ROUTES: string[] = [];
 const ADMIN_ROUTES = ["/admin"];
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -21,7 +22,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const decision = decideGate(session, {
-    isProtected: PROTECTED_ROUTES.some((route) => context.url.pathname.startsWith(route)),
+    // The matched route, not the request path, so that variants such as "//" cannot reach the home page unguarded.
+    isProtected:
+      context.routePattern === "/" || PROTECTED_ROUTES.some((route) => context.url.pathname.startsWith(route)),
     isAdmin: ADMIN_ROUTES.some((route) => context.url.pathname.startsWith(route)),
   });
 

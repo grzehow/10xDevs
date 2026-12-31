@@ -42,7 +42,7 @@ const capture = async <T>(fn: () => Promise<T>) => {
 void describe("readWeights", () => {
   void test("returns the parsed weights and logs nothing", async () => {
     const stub = client({ data: ROWS, error: null });
-    const { value, errors } = await capture(() => readWeights(stub.source, "/dashboard"));
+    const { value, errors } = await capture(() => readWeights(stub.source, "/"));
     assert.deepEqual(value, { warning: 1, minor: 5, major: 10, critical: 15, customer: 3, service: 1 });
     assert.deepEqual(stub.calls, [["scoring_weights", "key, value"]]);
     assert.deepEqual(errors, []);
@@ -59,13 +59,13 @@ void describe("readWeights", () => {
 
   void test("logs the message of a network error", async () => {
     const error = { message: "TypeError: fetch failed", details: "stack", hint: "", code: "" };
-    const { value, errors } = await capture(() => readWeights(client({ data: null, error }).source, "/dashboard"));
+    const { value, errors } = await capture(() => readWeights(client({ data: null, error }).source, "/"));
     assert.equal(value, null);
     assert.deepEqual(errors, [
       [
         {
           event: "weights.load_failed",
-          route: "/dashboard",
+          route: "/",
           error: { name: "PostgrestError", message: "TypeError: fetch failed" },
         },
       ],
@@ -74,15 +74,13 @@ void describe("readWeights", () => {
 
   void test("logs the HTTP status of a gateway error that carries only a message", async () => {
     const error = { message: "<html>Bad Gateway</html>" };
-    const { value, errors } = await capture(() =>
-      readWeights(client({ data: null, error, status: 502 }).source, "/dashboard"),
-    );
+    const { value, errors } = await capture(() => readWeights(client({ data: null, error, status: 502 }).source, "/"));
     assert.equal(value, null);
     assert.deepEqual(errors, [
       [
         {
           event: "weights.load_failed",
-          route: "/dashboard",
+          route: "/",
           status: 502,
           error: { name: "PostgrestError", message: "<html>Bad Gateway</html>" },
         },
@@ -92,23 +90,21 @@ void describe("readWeights", () => {
 
   void test("logs the row count when the number of rows is wrong", async () => {
     const { value, errors } = await capture(() =>
-      readWeights(client({ data: ROWS.slice(0, 5), error: null }).source, "/dashboard"),
+      readWeights(client({ data: ROWS.slice(0, 5), error: null }).source, "/"),
     );
     assert.equal(value, null);
-    assert.deepEqual(errors, [[{ event: "weights.invalid_rows", route: "/dashboard", rows: 5 }]]);
+    assert.deepEqual(errors, [[{ event: "weights.invalid_rows", route: "/", rows: 5 }]]);
   });
 
   void test("logs invalid rows when a value is not numeric, without the value", async () => {
     const rows = ROWS.map((row) => (row.key === "major" ? { key: "major", value: "secret-not-a-number" } : row));
-    const { value, errors } = await capture(() =>
-      readWeights(client({ data: rows, error: null }).source, "/dashboard"),
-    );
+    const { value, errors } = await capture(() => readWeights(client({ data: rows, error: null }).source, "/"));
     assert.equal(value, null);
-    assert.deepEqual(errors, [[{ event: "weights.invalid_rows", route: "/dashboard", rows: 6 }]]);
+    assert.deepEqual(errors, [[{ event: "weights.invalid_rows", route: "/", rows: 6 }]]);
   });
 
   void test("returns null without logging or querying for a null client", async () => {
-    const { value, errors } = await capture(() => readWeights(null, "/dashboard"));
+    const { value, errors } = await capture(() => readWeights(null, "/"));
     assert.equal(value, null);
     assert.deepEqual(errors, []);
   });

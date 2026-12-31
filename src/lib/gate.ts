@@ -23,6 +23,6 @@ export function decideGate(session: GateSession, route: GateRoute): GateDecision
   if (session?.status === "unavailable") return { action: "unavailable" };
   if (session?.status !== "ok") return { action: "redirect", to: "/auth/signin" };
 
-  if (route.isAdmin && session.role !== "admin") return { action: "redirect", to: "/dashboard" };
+  if (route.isAdmin && session.role !== "admin") return { action: "redirect", to: "/" };
   return { action: "next" };
 }

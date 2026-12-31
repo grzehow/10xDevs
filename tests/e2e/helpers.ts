@@ -39,6 +39,6 @@ export async function signInThroughUi(page: Page, { username, password } = crede
   await page.getByLabel("E-mail").fill(username);
   await page.getByLabel("Hasło", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Zaloguj się" }).click();
-  // A state only a signed-in user reaches: the top bar swaps "Zaloguj się" for "Wyloguj się".
+  // A state only a signed-in user reaches: the sign-out button.
   await expect(page.getByRole("button", { name: "Wyloguj się" })).toBeVisible();
 }

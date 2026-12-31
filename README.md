@@ -170,10 +170,11 @@ update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"operato
 | Route          | Description                                                                 |
 | -------------- | --------------------------------------------------------------------------- |
 | `/auth/signin` | Email/password sign-in form                                                 |
-| `/dashboard`   | CSV upload and ranked list (redirects to `/auth/signin` if unauthenticated) |
-| `/admin/*`     | Weights and weight history, admin only (others go to `/dashboard`)          |
+| `/`            | CSV upload and ranked list (redirects to `/auth/signin` if unauthenticated) |
+| `/dashboard`   | Redirects to `/`                                                            |
+| `/admin/*`     | Weights and weight history, admin only (others go to `/`)                   |
 
-Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication, or to `ADMIN_ROUTES` to require the admin account.
+Route protection is handled in `src/middleware.ts`. The home page is protected by its matched route (`context.routePattern`). Add other paths to the `PROTECTED_ROUTES` array there to require authentication, or to `ADMIN_ROUTES` to require the admin account.
 
 ## Deployment
 

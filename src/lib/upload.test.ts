@@ -6,7 +6,7 @@ import { rankUpload } from "./upload.ts";
 
 const HEADER = "ticket_id,severity,number_of_customers,number_of_services";
 const W: Weights = { warning: 1, minor: 5, major: 10, critical: 15, customer: 3, service: 1 };
-const DASHBOARD_URL = "http://localhost/dashboard";
+const HOME_URL = "http://localhost/";
 
 const loader = (weights: Weights | null = W) => {
   const stub = {
@@ -19,7 +19,7 @@ const loader = (weights: Weights | null = W) => {
   return stub;
 };
 
-const post = (body: BodyInit, headers?: HeadersInit) => new Request(DASHBOARD_URL, { method: "POST", body, headers });
+const post = (body: BodyInit, headers?: HeadersInit) => new Request(HOME_URL, { method: "POST", body, headers });
 const upload = (file: FormDataEntryValue) => {
   const form = new FormData();
   form.append("file", file);
