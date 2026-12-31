@@ -1,4 +1,5 @@
 ---
+import { CircleAlert } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -39,12 +40,14 @@ const ranked = outcome?.ok ? outcome : null;
       <p class="text-muted-foreground">
         Zalogowano jako: <span class="text-foreground font-semibold">{accountLabel}</span>
       </p>
-      <p class="text-muted-foreground mt-2 text-sm">Ta strona jest dostępna tylko dla zalogowanych użytkowników.</p>
-      <form method="POST" enctype="multipart/form-data" class="mt-6 flex flex-col items-center gap-3">
+      <form method="POST" enctype="multipart/form-data" class="mt-6 flex flex-col items-center gap-3" data-upload>
         <label for="file" class="text-muted-foreground text-sm">
           Wgraj plik CSV
         </label>
-        <Input id="file" type="file" name="file" accept=".csv,text/csv" required />
+        <Input id="file" type="file" name="file" accept=".csv,text/csv" aria-describedby="file-hint" required />
+        <p id="file-hint" class="text-muted-foreground max-w-md text-xs wrap-anywhere">
+          Kolumny w tej kolejności: ticket_id, severity, number_of_customers, number_of_services
+        </p>
         <Button type="submit">Uszereguj</Button>
       </form>
       {error && (
@@ -54,9 +57,10 @@ const ranked = outcome?.ok ? outcome : null;
           data-reason={rejection?.reason}
           data-line={line}
           data-column={column}
-          class="text-destructive mt-4 max-w-md text-sm"
+          class="text-destructive mx-auto mt-4 flex max-w-md items-start justify-center gap-2 text-sm"
         >
-          {error}
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <span>{error}</span>
         </p>
       )}
       {ranked && (
@@ -65,7 +69,7 @@ const ranked = outcome?.ok ? outcome : null;
             <li data-ticket-id={t.ticketId}>
               <details class="group">
                 {/* A flex summary drops the native marker, so the ▸ is the only "expands" cue. */}
-                <summary class="flex cursor-pointer list-none gap-4 [&::-webkit-details-marker]:hidden">
+                <summary class="focus-visible:ring-ring/50 flex cursor-pointer list-none gap-4 rounded-sm outline-hidden focus-visible:ring-3 [&::-webkit-details-marker]:hidden">
                   <span aria-hidden="true" class="text-muted-foreground transition-transform group-open:rotate-90">
                     ▸
                   </span>
@@ -104,3 +108,24 @@ const ranked = outcome?.ok ? outcome : null;
     </Card>
   </div>
 </Layout>
+
+<script>
+  // Pending state of the upload form. The submit event fires only once the browser's own validation has passed.
+  const form = document.querySelector<HTMLFormElement>("form[data-upload]");
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (form && button) {
+    const idleLabel = button.textContent;
+    form.addEventListener("submit", () => {
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Przetwarzanie…";
+    });
+    // Going back can restore the page from the back/forward cache with the button still pending.
+    window.addEventListener("pageshow", () => {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = idleLabel;
+    });
+  }
+</script>

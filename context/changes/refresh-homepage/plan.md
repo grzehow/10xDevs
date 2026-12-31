@@ -280,24 +280,24 @@ A merge to `master` deploys. During an auth outage `/` now answers "service unav
 
 #### Automated
 
-- [x] 3.1 The hardcoded-value scan finds nothing in `src/pages/index.astro`
-- [x] 3.2 Lint, unit tests, `astro check` and build pass
-- [x] 3.3 Playwright suite passes
+- [x] 3.1 The hardcoded-value scan finds nothing in `src/pages/index.astro` — 756a62e
+- [x] 3.2 Lint, unit tests, `astro check` and build pass — 756a62e
+- [x] 3.3 Playwright suite passes — 756a62e
 
 #### Manual
 
-- [x] 3.4 The page keeps a dark look and the text is readable
+- [x] 3.4 The page keeps a dark look and the text is readable — 756a62e
 
 ### Phase 4: States, screenshots and guard rule
 
 #### Automated
 
-- [ ] 4.1 The token test passes and fails when a palette class is added
-- [ ] 4.2 Lint, unit tests, `astro check` and build pass
-- [ ] 4.3 Playwright suite passes
-- [ ] 4.4 Screenshots exist for the listed states at both widths
+- [x] 4.1 The token test passes and fails when a palette class is added
+- [x] 4.2 Lint, unit tests, `astro check` and build pass
+- [x] 4.3 Playwright suite passes
+- [x] 4.4 Screenshots exist for the listed states at both widths
 
 #### Manual
 
-- [ ] 4.5 Screenshots approved
-- [ ] 4.6 Keyboard-only use can upload a file and expand a row
+- [x] 4.5 Screenshots approved
+- [x] 4.6 Keyboard-only use can upload a file and expand a row

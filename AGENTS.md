@@ -48,6 +48,11 @@ The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-H
 - Report failures through `@/lib/log` (`logError` / `logWarn`) and classify Supabase errors with `@/lib/supabase-errors`; never discard a Supabase `{ error }`; never log emails, ticket ids, file contents or weight values.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`). CI runs on push and PR to `master`.
 
+## UI
+
+- Design tokens live in `src/styles/global.css`, shared components in `src/components/ui`. Check there first; add a missing one with `npx shadcn@latest add <name>`. It has imported `cn` from a new `cn` npm package here: switch that import to `@/lib/utils` and remove the package.
+- Views use token colour classes and the Tailwind scale: no literal colours (palette classes, hex, colour functions) and no arbitrary pixel or rem values. `src/lib/ui-tokens.test.ts` enforces this on `src/pages/index.astro`.
+
 ## Tripwires
 
 - `.gitignore` is also the ESLint ignore file (`includeIgnoreFile` in `eslint.config.js`). Adding a path there silently drops it from linting.
