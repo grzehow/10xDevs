@@ -19,7 +19,7 @@ Legenda: `[x]` zrobione · `[ ]` do zrobienia · `[~]` w toku · `[-]` świadomi
 | 2. Build                           | `[x]` |
 | 3. Pierwszy deploy                 | `[x]` |
 | 4. Sekrety produkcyjne             | `[x]` |
-| 5. Weryfikacja ręczna              | `[~]` |
+| 5. Weryfikacja ręczna              | `[x]` |
 
 ## Kontekst
 
@@ -74,26 +74,40 @@ Wartości z `.env` (cloud Supabase), nieinteraktywnie, z obcięciem `\r` na wypa
 Każde `secret put` od razu wdrożyło nową wersję (`infrastructure.md`, „Unknown unknowns") — tu pożądane: po drugim
 poleceniu na produkcji stoi wersja z pełną konfiguracją.
 
-## Faza 5 — weryfikacja ręczna `[~]`
+## Faza 5 — weryfikacja ręczna `[x]`
 
 - [x] `npx wrangler deployments list` — trzy wersje, aktywna `786e08d4…` przy 100% ruchu.
 - [x] `https://noc-priority.grzeho.workers.dev/` → 200 w 0.31 s, **brak** bannera „Supabase nie jest skonfigurowany —
       funkcje uwierzytelniania są wyłączone." (`src/lib/config-status.ts`). To jedyny sygnał, że sekrety weszły;
       `createClient()` zwraca `null` po cichu.
 - [x] `/dashboard` bez sesji → 302 na `/auth/signin` (`PROTECTED_ROUTES` w `src/middleware.ts`).
-- [ ] `npx wrangler tail --format pretty` przy realnym logowaniu — CPU time i błędy runtime. **Nie wykonane**: wymaga
-      sesji w przeglądarce, a zalogować się nie ma czym (patrz „Znane luki").
+- [x] `npx wrangler tail` przy realnym logowaniu — CPU time i błędy runtime. Wykonane 2026-12-30, wyniki niżej.
 
 ## Plan Free: co z tym zrobić
 
 `infrastructure.md` rekomenduje Paid ($5), żeby uciec od limitu 10 ms CPU na żądanie (ryzyko M/H: parsowanie CSV + SSR
 listy na zimnym izolacie → błąd 1102). Przy planie Free:
 
-- [ ] Sprawdzić CPU time w `wrangler tail` na realnym żądaniu.
-- [ ] Pomiar na 200-wierszowym CSV — **gdy upload powstanie** (blokuje: brak uploadu w kodzie).
+- [x] Sprawdzić CPU time w `wrangler tail` na realnym żądaniu.
+- [x] Pomiar na 200-wierszowym CSV.
 
-Próg zacznie boleć dopiero przy wgrywaniu CSV, a tego jeszcze nie ma (`src/pages` to na razie auth + `dashboard.astro`
-ze statyczną treścią). Upgrade to jedno kliknięcie w dashboardzie, bez zmian w repo.
+### Pomiar 2026-12-30 (`wrangler tail --format json`, produkcja, wersja `83a4f159`)
+
+Plik: 200 poprawnych zgłoszeń, ok. 4,4 KB.
+
+| Żądanie                                | CPU time          | Wall time  | Status |
+| -------------------------------------- | ----------------- | ---------- | ------ |
+| `POST /dashboard`, upload CSV (6 prób) | 15–31 ms, med. 20 | 158–496 ms | 200    |
+| `POST /api/auth/signin` (1 próba)      | 13 ms             | 659 ms     | 302    |
+| `GET /` (1 próba)                      | 11 ms             | 13 ms      | 200    |
+
+- **Czas odpowiedzi:** poniżej 0,5 s po stronie serwera, przy wymaganiu PRD 3 s.
+- **CPU:** każde zmierzone żądanie przekracza limit 10 ms planu Free, upload dwu- do trzykrotnie. Żadne nie zostało
+  odrzucone ani nie zapisało błędu.
+- **Ryzyko:** tak mała próba nie dowodzi, że przekroczenia będą tolerowane zawsze. Po egzekwowaniu limitu operator
+  dostanie błąd 1102 zamiast listy.
+- **Rekomendacja:** na zaliczenie kursu zostać na Free; przed realnym użyciem w czasie awarii przejść na Workers Paid
+  ($5/mies., bez zmian w repo). Optymalizacja samego uploadu nie wystarczy, bo już strona główna ma 11 ms.
 
 ## Poza zakresem tego wdrożenia
 
