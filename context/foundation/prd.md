@@ -11,7 +11,7 @@ target_scale:
   data_volume: small
 timeline_budget:
   mvp_weeks: 6
-  hard_deadline: 2026-11-04
+  hard_deadline: 2027-01-10
   after_hours_only: true
 ---
 
