@@ -67,9 +67,9 @@ test.describe("admin", () => {
   });
 });
 
-test("the operator is sent from the history to the dashboard", async ({ page }) => {
+test("the operator is sent from the history to the home page", async ({ page }) => {
   await page.goto("/admin/history");
 
-  await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "Panel" })).toBeVisible();
+  await expect(page).toHaveURL("/");
+  await expect(page.getByRole("heading", { name: "NOC Priority" })).toBeVisible();
 });

@@ -84,7 +84,7 @@ void describe("describeError", () => {
 
 void describe("logError / logWarn", () => {
   void test("writes one plain object to console.error with only whitelisted fields", () => {
-    const fields = { route: "/dashboard", rows: 3, extra: "a@b.c" };
+    const fields = { route: "/", rows: 3, extra: "a@b.c" };
     const { errors, warns } = capture(() => {
       logError("weights.load_failed", fields, postgresError);
     });
@@ -93,7 +93,7 @@ void describe("logError / logWarn", () => {
       [
         {
           event: "weights.load_failed",
-          route: "/dashboard",
+          route: "/",
           rows: 3,
           error: { name: "PostgrestError", code: "42501" },
         },

@@ -42,11 +42,16 @@ The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-H
 - File naming splits by kind: components PascalCase (`SignInForm.tsx`, `Banner.astro`), shadcn/ui primitives lowercase (`src/components/ui/button.tsx`), `src/lib/` kebab-case (`config-status.ts`), routes lowercase-kebab.
 - Add shadcn/ui components with `npx shadcn@latest add <name>` (style `new-york`).
 - API routes live at `src/pages/api/<area>/<verb>.ts` and export uppercase handlers typed as `APIRoute`.
-- Route protection is the `PROTECTED_ROUTES` array in `src/middleware.ts`; the resolved user arrives as `context.locals.user`.
+- Route protection is in `src/middleware.ts`: the home page by its matched route (`context.routePattern === "/"`), other paths by prefix in the `PROTECTED_ROUTES` array; the resolved user arrives as `context.locals.user`.
 - Supabase migrations: `supabase/migrations/YYYYMMDDHHmmss_short_description.sql`. Always enable RLS, with granular per-operation, per-role policies.
 - User-facing copy is Polish — see `@src/lib/config-status.ts`.
 - Report failures through `@/lib/log` (`logError` / `logWarn`) and classify Supabase errors with `@/lib/supabase-errors`; never discard a Supabase `{ error }`; never log emails, ticket ids, file contents or weight values.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`). CI runs on push and PR to `master`.
+
+## UI
+
+- Design tokens live in `src/styles/global.css`, shared components in `src/components/ui`. Check there first; add a missing one with `npx shadcn@latest add <name>`. It has imported `cn` from a new `cn` npm package here: switch that import to `@/lib/utils` and remove the package.
+- Views use token colour classes and the Tailwind scale: no literal colours (palette classes, hex, colour functions) and no arbitrary pixel or rem values. `src/lib/ui-tokens.test.ts` enforces this on `src/pages/index.astro`; the sign-in and admin views are not migrated yet.
 
 ## Tripwires
 

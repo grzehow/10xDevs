@@ -8,7 +8,7 @@ const ADMIN = { isProtected: false, isAdmin: true };
 
 const NEXT = { action: "next" };
 const SIGN_IN = { action: "redirect", to: "/auth/signin" };
-const DASHBOARD = { action: "redirect", to: "/dashboard" };
+const HOME = { action: "redirect", to: "/" };
 const UNAVAILABLE = { action: "unavailable" };
 
 const operator: GateSession = { status: "ok", role: "operator" };
@@ -48,8 +48,8 @@ void describe("decideGate", () => {
     assert.deepEqual(decideGate(admin, ADMIN), NEXT);
   });
 
-  void test("sends an operator from an admin route to the dashboard, not to sign-in", () => {
-    assert.deepEqual(decideGate(operator, ADMIN), DASHBOARD);
+  void test("sends an operator from an admin route to the home page, not to sign-in", () => {
+    assert.deepEqual(decideGate(operator, ADMIN), HOME);
   });
 
   void test("sends an anonymous, role-rejected or client-less visitor from an admin route to sign-in", () => {
@@ -60,7 +60,7 @@ void describe("decideGate", () => {
 
   void test("treats a route that is both protected and admin as an admin route", () => {
     const both = { isProtected: true, isAdmin: true };
-    assert.deepEqual(decideGate(operator, both), DASHBOARD);
+    assert.deepEqual(decideGate(operator, both), HOME);
     assert.deepEqual(decideGate(admin, both), NEXT);
   });
 });

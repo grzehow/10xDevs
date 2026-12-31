@@ -178,9 +178,23 @@ function clearSession() {
   return request("/");
 }
 
+// Anonymous requests that could slip past a guard on the home page. Whatever the server answers, there must be no
+// upload form and no ranked list.
+async function probeHomeVariants() {
+  const upload = csvUpload("ticket_id,severity,number_of_customers,number_of_services\nSMOKE-ANON,minor,0,0\n");
+  const probes = [["//"], ["/index"], ["/", { method: "POST", multipart: upload }]];
+  const leaks = [];
+  for (const [path, options = {}] of probes) {
+    const { text } = await request(path, options);
+    if (/name="file"|data-ticket-id=/.test(text)) leaks.push(`${options.method ?? "GET"} ${path}`);
+  }
+  return { status: leaks.length === 0 ? 200 : 0, location: leaks.join(", "), text: "" };
+}
+
 const steps = [
-  ["home renders", () => request("/"), { status: 200 }],
-  ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  ["home redirects anonymous user", () => request("/"), { status: 302, location: "/auth/signin" }],
+  ["/dashboard redirects to home", () => request("/dashboard"), { status: 307, location: "/" }],
+  ["anonymous user gets no upload form by another path or method", probeHomeVariants, { status: 200 }],
   [
     "weights screen redirects anonymous user",
     () => request("/admin/weights"),
@@ -206,9 +220,13 @@ const steps = [
     () => request("/api/auth/signin", { method: "POST", form: { email, password } }),
     { status: 302, location: "/" },
   ],
-  ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
-  ["weights screen redirects operator", () => request("/admin/weights"), { status: 302, location: "/dashboard" }],
-  ["history screen redirects operator", () => request("/admin/history"), { status: 302, location: "/dashboard" }],
+  [
+    "home renders for signed-in user",
+    () => request("/"),
+    { status: 200, bodyCheck: (text) => text.includes('name="file"') },
+  ],
+  ["weights screen redirects operator", () => request("/admin/weights"), { status: 302, location: "/" }],
+  ["history screen redirects operator", () => request("/admin/history"), { status: 302, location: "/" }],
   ["operator gets an API token", operatorApiSignin, { status: 200, bodyCheck: () => operatorToken !== null }],
   [
     "operator reads all six weights through the API",
@@ -222,7 +240,7 @@ const steps = [
         method: "POST",
         form: Object.fromEntries(WEIGHT_KEYS.map((key) => [key, "7"])),
       }),
-    { status: 302, location: "/dashboard" },
+    { status: 302, location: "/" },
   ],
   ["operator reaches no admin screen by a disguised path", probeAdminVariants, { status: 200 }],
   [
@@ -274,9 +292,9 @@ const steps = [
     { status: 200, bodyCheck: (text) => JSON.stringify(JSON.parse(text)) === JSON.stringify(weightsBefore) },
   ],
   [
-    "dashboard ranks uploaded csv",
+    "home ranks uploaded csv",
     () =>
-      request("/dashboard", {
+      request("/", {
         method: "POST",
         multipart: csvUpload(
           "ticket_id,severity,number_of_customers,number_of_services\nSMOKE-LOW,warning,0,0\nSMOKE-HIGH,critical,1,1\n",
@@ -301,9 +319,9 @@ const steps = [
     },
   ],
   [
-    "dashboard rejects file with a bad row",
+    "home rejects file with a bad row",
     () =>
-      request("/dashboard", {
+      request("/", {
         method: "POST",
         multipart: csvUpload(
           "ticket_id,severity,number_of_customers,number_of_services\nSMOKE-OK,minor,0,0\nSMOKE-BAD,urgent,0,0\n",
@@ -322,9 +340,9 @@ const steps = [
     },
   ],
   [
-    "dashboard names a wrong separator",
+    "home names a wrong separator",
     () =>
-      request("/dashboard", {
+      request("/", {
         method: "POST",
         multipart: csvUpload("ticket_id;severity;number_of_customers;number_of_services\nSMOKE-SEMI;minor;0;0\n"),
       }),
@@ -334,23 +352,23 @@ const steps = [
     },
   ],
   [
-    "dashboard names a header-only file",
+    "home names a header-only file",
     () =>
-      request("/dashboard", {
+      request("/", {
         method: "POST",
         multipart: csvUpload("ticket_id,severity,number_of_customers,number_of_services\n"),
       }),
     { status: 200, bodyCheck: (text) => text.includes('data-reason="header_only"') },
   ],
   [
-    "dashboard accepts a corrected file after a rejected one",
+    "home accepts a corrected file after a rejected one",
     async () => {
       const header = "ticket_id,severity,number_of_customers,number_of_services\n";
-      const bad = await request("/dashboard", {
+      const bad = await request("/", {
         method: "POST",
         multipart: csvUpload(`${header}SMOKE-FIX,urgent,0,0\n`),
       });
-      const fixed = await request("/dashboard", {
+      const fixed = await request("/", {
         method: "POST",
         multipart: csvUpload(`${header}SMOKE-FIX,minor,0,0\n`),
       });
@@ -363,9 +381,9 @@ const steps = [
     },
   ],
   [
-    "dashboard renders asymmetric customers and services",
+    "home renders asymmetric customers and services",
     () =>
-      request("/dashboard", {
+      request("/", {
         method: "POST",
         multipart: csvUpload("ticket_id,severity,number_of_customers,number_of_services\nSMOKE-ASYM,major,2,5\n"),
       }),
@@ -380,15 +398,15 @@ const steps = [
     },
   ],
   [
-    "dashboard renders the same list for the same file",
+    "home renders the same list for the same file",
     async () => {
       // PRD default weights, as in the 19,0 step: C 15+0+0 = 15 and M 10+0+5 = 15 (higher severity first); B, a, b
       // 5+3+1 = 9 (code-point order B < a < b; localeCompare would differ); W 1+6+0 = 7.
       const csv =
         "ticket_id,severity,number_of_customers,number_of_services\nREPRO-b,minor,1,1\nREPRO-W,warning,2,0\n" +
         "REPRO-M,major,0,5\nREPRO-a,minor,1,1\nREPRO-C,critical,0,0\nREPRO-B,minor,1,1\n";
-      const first = await request("/dashboard", { method: "POST", multipart: csvUpload(csv) });
-      const second = await request("/dashboard", { method: "POST", multipart: csvUpload(csv) });
+      const first = await request("/", { method: "POST", multipart: csvUpload(csv) });
+      const second = await request("/", { method: "POST", multipart: csvUpload(csv) });
       return { ...first, status: first.status === 200 ? second.status : first.status, second };
     },
     {
@@ -405,10 +423,10 @@ const steps = [
     },
   ],
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
-  ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  ["home redirects after signout", () => request("/"), { status: 302, location: "/auth/signin" }],
   // Admin part. A step that fails or throws is recorded and the run goes on, so the restore step still executes and
   // writes back the weights read below.
-  ["cookie jar cleared", clearSession, { status: 200 }],
+  ["cookie jar cleared", clearSession, { status: 302, location: "/auth/signin" }],
   [
     "admin signin accepts correct password",
     () => request("/api/auth/signin", { method: "POST", form: { email: adminEmail, password: adminPassword } }),
@@ -423,7 +441,7 @@ const steps = [
   [
     "upload ranks with the new weights",
     () =>
-      request("/dashboard", {
+      request("/", {
         method: "POST",
         multipart: csvUpload("ticket_id,severity,number_of_customers,number_of_services\nSMOKE-WEIGHTS,major,2,5\n"),
       }),
@@ -463,7 +481,9 @@ for (const [name, run, expected] of steps) {
   }
   const ok =
     actual.status === expected.status &&
-    (expected.location === undefined || actual.location.startsWith(expected.location)) &&
+    // "/" is a prefix of every path, so it has to match exactly.
+    (expected.location === undefined ||
+      (expected.location === "/" ? actual.location === "/" : actual.location.startsWith(expected.location))) &&
     (expected.bodyCheck === undefined || expected.bodyCheck(actual.text, actual));
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}  -> ${actual.status} ${actual.location}`);
   if (!ok) {

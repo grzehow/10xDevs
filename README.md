@@ -1,8 +1,8 @@
-# 10x Astro Starter
+# NOC Priority
 
-![](./public/template.png)
+A web app that tells a NOC operator which tickets to handle first during a major network outage. The operator uploads a CSV file and gets the tickets ranked by a weighted score of alarm severity, number of affected customers and number of affected services; expanding a row shows what the score is made of. The administrator account can change the weights and view the history of those changes. Uploaded tickets are never stored. The user interface is in Polish.
 
-A modern, opinionated starter template for building fast, accessible web applications.
+The requirements are described in [`context/foundation/prd.md`](./context/foundation/prd.md).
 
 ## Tech Stack
 
@@ -23,8 +23,8 @@ A modern, opinionated starter template for building fast, accessible web applica
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/przeprogramowani/10x-astro-starter.git
-cd 10x-astro-starter
+git clone https://github.com/grzehow/10xDevs.git
+cd 10xDevs
 ```
 
 2. Install dependencies:
@@ -67,7 +67,7 @@ npm run dev
 │ ├── pages/ # Astro pages
 │ │ └── api/ # API endpoints
 │ ├── components/ # UI components (Astro & React)
-│ └── assets/ # Static assets
+│ └── lib/ # Scoring, CSV upload and other shared logic
 ├── public/ # Public assets
 ├── wrangler.jsonc # Cloudflare Workers config
 ```
@@ -107,7 +107,7 @@ npx supabase stop
 
 The local Studio UI is available at `http://localhost:54323`.
 
-The starter uses only Supabase Auth's built-in `auth.users` table. The NOC Priority app adds migrations in `supabase/migrations/` for weights and weight-change history; the two shared accounts come from `supabase/seed.sql` — see `AGENTS.md`.
+Accounts live in Supabase Auth's built-in `auth.users` table. Migrations in `supabase/migrations/` add the tables for weights and weight-change history; the two shared accounts come from `supabase/seed.sql` — see `AGENTS.md`.
 
 ### Using a cloud Supabase project instead
 
@@ -170,10 +170,11 @@ update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"operato
 | Route          | Description                                                                 |
 | -------------- | --------------------------------------------------------------------------- |
 | `/auth/signin` | Email/password sign-in form                                                 |
-| `/dashboard`   | CSV upload and ranked list (redirects to `/auth/signin` if unauthenticated) |
-| `/admin/*`     | Weights and weight history, admin only (others go to `/dashboard`)          |
+| `/`            | CSV upload and ranked list (redirects to `/auth/signin` if unauthenticated) |
+| `/dashboard`   | Redirects to `/`                                                            |
+| `/admin/*`     | Weights and weight history, admin only (others go to `/`)                   |
 
-Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication, or to `ADMIN_ROUTES` to require the admin account.
+Route protection is handled in `src/middleware.ts`. The home page is protected by its matched route (`context.routePattern`). Add other paths to the `PROTECTED_ROUTES` array there to require authentication, or to `ADMIN_ROUTES` to require the admin account.
 
 ## Deployment
 
@@ -213,7 +214,7 @@ SMOKE_EMAIL=<operator email> SMOKE_PASSWORD=<operator password> \
 SMOKE_ADMIN_EMAIL=<admin email> SMOKE_ADMIN_PASSWORD=<admin password> npm run smoke
 ```
 
-> **Note:** this script exists primarily to guard the development of the starter itself — it is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Once you build your own product on top of this starter, add proper tests (unit, integration, end-to-end) suited to your application.
+> **Note:** this script is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the app's main flows. It does not replace the unit tests (`npm test`) or the Playwright tests in `tests/e2e/`.
 
 ## CI
 

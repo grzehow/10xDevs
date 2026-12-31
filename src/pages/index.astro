@@ -1,8 +1,131 @@
 ---
-import Welcome from "@/components/Welcome.astro";
+import { CircleAlert } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import Layout from "@/layouts/Layout.astro";
+import { createClient } from "@/lib/supabase";
+import { describeRejection } from "@/lib/upload-errors";
+import { rankUpload } from "@/lib/upload";
+import { cn } from "@/lib/utils";
+import { readWeights } from "@/lib/weights-load";
+
+const WEIGHTS_ERROR = "Nie udało się wczytać wag reguły. Spróbuj ponownie za chwilę.";
+
+const scoreFormat = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+
+const { role } = Astro.locals;
+const accountLabel = role === "admin" ? "Konto administracyjne" : "Konto operatorskie";
+
+function loadWeights() {
+  return readWeights(createClient(Astro.request.headers, Astro.cookies), "/");
+}
+
+const outcome = Astro.request.method === "POST" ? await rankUpload(Astro.request, loadWeights) : null;
+const failed = outcome && !outcome.ok ? outcome.error : null;
+// A bad file is the user's mistake (200); unreadable weights are a server fault.
+if (failed === "weights") Astro.response.status = 503;
+const rejection = outcome && !outcome.ok && outcome.error === "file" ? outcome.rejection : null;
+// Upload-level rejections carry only a reason; parser rejections may add a line and a schema column name.
+const line = rejection && "line" in rejection ? rejection.line : undefined;
+const column = rejection && "column" in rejection ? rejection.column : undefined;
+const error = failed && (rejection ? describeRejection(rejection) : WEIGHTS_ERROR);
+const ranked = outcome?.ok ? outcome : null;
 ---
 
-<Layout>
-  <Welcome />
+<Layout title="NOC Priority">
+  <div class="dark bg-cosmic text-foreground flex min-h-screen items-center justify-center p-4">
+    <Card className="block p-8 text-center">
+      <h1 class="mb-4 text-3xl font-bold">NOC Priority</h1>
+      <p class="text-muted-foreground">
+        Zalogowano jako: <span class="text-foreground font-semibold">{accountLabel}</span>
+      </p>
+      <form method="POST" enctype="multipart/form-data" class="mt-6 flex flex-col items-center gap-3" data-upload>
+        <label for="file" class="text-muted-foreground text-sm">
+          Wgraj plik CSV
+        </label>
+        <Input id="file" type="file" name="file" accept=".csv,text/csv" aria-describedby="file-hint" required />
+        <p id="file-hint" class="text-muted-foreground max-w-md text-xs wrap-anywhere">
+          Kolumny w tej kolejności: ticket_id, severity, number_of_customers, number_of_services
+        </p>
+        <Button type="submit">Uszereguj</Button>
+      </form>
+      {error && (
+        <p
+          role="alert"
+          data-error={failed}
+          data-reason={rejection?.reason}
+          data-line={line}
+          data-column={column}
+          class="text-destructive mx-auto mt-4 flex max-w-md items-start justify-center gap-2 text-sm"
+        >
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <span>{error}</span>
+        </p>
+      )}
+      {ranked && (
+        <ol class="mt-6 space-y-1 text-left text-sm">
+          {ranked.tickets.map((t) => (
+            <li data-ticket-id={t.ticketId}>
+              <details class="group">
+                {/* A flex summary drops the native marker, so the ▸ is the only "expands" cue. */}
+                <summary class="focus-visible:ring-ring/50 flex cursor-pointer list-none gap-4 rounded-sm outline-hidden focus-visible:ring-3 [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" class="text-muted-foreground transition-transform group-open:rotate-90">
+                    ▸
+                  </span>
+                  <span class="w-8 text-muted-foreground">{t.rank}.</span>
+                  <span class="flex-1 font-mono">{t.ticketId}</span>
+                  <span class="font-semibold">{scoreFormat.format(t.score)}</span>
+                </summary>
+                <ul class="text-muted-foreground mt-1 mb-2 ml-16 space-y-0.5">
+                  <li data-component="severity">
+                    Krytyczność: {t.severity} = {scoreFormat.format(t.points.severity)}
+                  </li>
+                  <li data-component="customers">
+                    Klienci: {t.customers} × {scoreFormat.format(ranked.weights.customer)} ={" "}
+                    {scoreFormat.format(t.points.customers)}
+                  </li>
+                  <li data-component="services">
+                    Usługi: {t.services} × {scoreFormat.format(ranked.weights.service)} ={" "}
+                    {scoreFormat.format(t.points.services)}
+                  </li>
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ol>
+      )}
+      {role === "admin" && (
+        <a href="/admin/weights" class:list={cn(buttonVariants({ variant: "link" }), "mt-6 underline")}>
+          Wagi reguły
+        </a>
+      )}
+      <form method="POST" action="/api/auth/signout" class="mt-6">
+        <Button type="submit" variant="outline">
+          Wyloguj się
+        </Button>
+      </form>
+    </Card>
+  </div>
 </Layout>
+
+<script>
+  // Pending state of the upload form. The submit event fires only once the browser's own validation has passed.
+  const form = document.querySelector<HTMLFormElement>("form[data-upload]");
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (form && button) {
+    const idleLabel = button.textContent;
+    form.addEventListener("submit", () => {
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Przetwarzanie…";
+    });
+    // Going back can restore the page from the back/forward cache with the button still pending.
+    window.addEventListener("pageshow", () => {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = idleLabel;
+    });
+  }
+</script>

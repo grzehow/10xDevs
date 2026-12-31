@@ -15,6 +15,6 @@
 - admin credentials: E2E_ADMIN_USERNAME / E2E_ADMIN_PASSWORD in .env, used by tests/e2e/weight-history.spec.ts, which signs in with its own session
 - data written: weight-history.spec.ts changes the service multiplier and puts it back, leaving two history rows in the database the app points at; a run killed before the clean-up leaves the multiplier changed. Never run it twice at once against one database (--repeat-each, two machines) or alongside smoke; after an aborted or overlapping run, check the weights screen
 - storageState: playwright/.auth/user.json (gitignored)
-- seed: tests/e2e/seed.spec.ts — protects auth-gate-roundtrip (a signed-out visit to /dashboard is sent to /auth/signin, and signing in with the real form opens /dashboard)
+- seed: tests/e2e/seed.spec.ts — protects auth-gate-roundtrip (a signed-out visit to / is sent to /auth/signin, and signing in with the real form opens /)
 - browser CLI: playwright-cli, command skill at .claude/skills/playwright-cli/SKILL.md
 - updated: 2026-12-30
