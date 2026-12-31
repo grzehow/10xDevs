@@ -256,25 +256,25 @@ A merge to `master` deploys. During an auth outage `/` now answers "service unav
 
 #### Automated
 
-- [x] 1.1 Lint, unit tests, `astro check` and build pass (`/verify`)
-- [x] 1.2 Smoke script passes
-- [x] 1.3 Playwright suite passes
+- [x] 1.1 Lint, unit tests, `astro check` and build pass (`/verify`) — 636f01d
+- [x] 1.2 Smoke script passes — 636f01d
+- [x] 1.3 Playwright suite passes — 636f01d
 
 #### Manual
 
-- [x] 1.4 Signing in lands on the upload screen; signing out returns to sign-in
+- [x] 1.4 Signing in lands on the upload screen; signing out returns to sign-in — 636f01d
 
 ### Phase 2: Remove the starter name
 
 #### Automated
 
-- [ ] 2.1 `git grep -iE "astro[ _-]?starter" -- . ":!.claude" ":!context"` returns nothing
-- [ ] 2.2 Lint, unit tests, `astro check` and build pass
+- [x] 2.1 `git grep -iE "astro[ _-]?starter" -- . ":!.claude" ":!context"` returns nothing
+- [x] 2.2 Lint, unit tests, `astro check` and build pass
 
 #### Manual
 
-- [ ] 2.3 Browser tab titles show "NOC Priority" on the home page
-- [ ] 2.4 README reads as this project's own
+- [x] 2.3 Browser tab titles show "NOC Priority" on the home page
+- [x] 2.4 README reads as this project's own
 
 ### Phase 3: Tokens and shared components
 
