@@ -268,25 +268,25 @@ A merge to `master` deploys. During an auth outage `/` now answers "service unav
 
 #### Automated
 
-- [x] 2.1 `git grep -iE "astro[ _-]?starter" -- . ":!.claude" ":!context"` returns nothing
-- [x] 2.2 Lint, unit tests, `astro check` and build pass
+- [x] 2.1 `git grep -iE "astro[ _-]?starter" -- . ":!.claude" ":!context"` returns nothing — ef3cdbb
+- [x] 2.2 Lint, unit tests, `astro check` and build pass — ef3cdbb
 
 #### Manual
 
-- [x] 2.3 Browser tab titles show "NOC Priority" on the home page
-- [x] 2.4 README reads as this project's own
+- [x] 2.3 Browser tab titles show "NOC Priority" on the home page — ef3cdbb
+- [x] 2.4 README reads as this project's own — ef3cdbb
 
 ### Phase 3: Tokens and shared components
 
 #### Automated
 
-- [ ] 3.1 The hardcoded-value scan finds nothing in `src/pages/index.astro`
-- [ ] 3.2 Lint, unit tests, `astro check` and build pass
-- [ ] 3.3 Playwright suite passes
+- [x] 3.1 The hardcoded-value scan finds nothing in `src/pages/index.astro`
+- [x] 3.2 Lint, unit tests, `astro check` and build pass
+- [x] 3.3 Playwright suite passes
 
 #### Manual
 
-- [ ] 3.4 The page keeps a dark look and the text is readable
+- [x] 3.4 The page keeps a dark look and the text is readable
 
 ### Phase 4: States, screenshots and guard rule
 

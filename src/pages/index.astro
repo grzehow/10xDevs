@@ -1,8 +1,12 @@
 ---
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import Layout from "@/layouts/Layout.astro";
 import { createClient } from "@/lib/supabase";
 import { describeRejection } from "@/lib/upload-errors";
 import { rankUpload } from "@/lib/upload";
+import { cn } from "@/lib/utils";
 import { readWeights } from "@/lib/weights-load";
 
 const WEIGHTS_ERROR = "Nie udało się wczytać wag reguły. Spróbuj ponownie za chwilę.";
@@ -29,26 +33,19 @@ const ranked = outcome?.ok ? outcome : null;
 ---
 
 <Layout title="NOC Priority">
-  <div class="bg-cosmic flex min-h-screen items-center justify-center p-4">
-    <div class="rounded-2xl border border-white/10 bg-white/10 p-8 text-center text-white backdrop-blur-xl">
-      <h1 class="mb-4 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-3xl font-bold text-transparent">
-        NOC Priority
-      </h1>
-      <p class="text-blue-100/80">
-        Zalogowano jako: <span class="font-semibold text-white">{accountLabel}</span>
+  <div class="dark bg-cosmic text-foreground flex min-h-screen items-center justify-center p-4">
+    <Card className="block p-8 text-center">
+      <h1 class="mb-4 text-3xl font-bold">NOC Priority</h1>
+      <p class="text-muted-foreground">
+        Zalogowano jako: <span class="text-foreground font-semibold">{accountLabel}</span>
       </p>
-      <p class="mt-2 text-sm text-blue-100/50">Ta strona jest dostępna tylko dla zalogowanych użytkowników.</p>
+      <p class="text-muted-foreground mt-2 text-sm">Ta strona jest dostępna tylko dla zalogowanych użytkowników.</p>
       <form method="POST" enctype="multipart/form-data" class="mt-6 flex flex-col items-center gap-3">
-        <label for="file" class="text-sm text-blue-100/80">
+        <label for="file" class="text-muted-foreground text-sm">
           Wgraj plik CSV
         </label>
-        <input id="file" type="file" name="file" accept=".csv,text/csv" required class="text-sm" />
-        <button
-          type="submit"
-          class="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm transition-colors hover:bg-white/20"
-        >
-          Uszereguj
-        </button>
+        <Input id="file" type="file" name="file" accept=".csv,text/csv" required />
+        <Button type="submit">Uszereguj</Button>
       </form>
       {error && (
         <p
@@ -57,7 +54,7 @@ const ranked = outcome?.ok ? outcome : null;
           data-reason={rejection?.reason}
           data-line={line}
           data-column={column}
-          class="mt-4 max-w-md text-sm text-red-200"
+          class="text-destructive mt-4 max-w-md text-sm"
         >
           {error}
         </p>
@@ -69,14 +66,14 @@ const ranked = outcome?.ok ? outcome : null;
               <details class="group">
                 {/* A flex summary drops the native marker, so the ▸ is the only "expands" cue. */}
                 <summary class="flex cursor-pointer list-none gap-4 [&::-webkit-details-marker]:hidden">
-                  <span aria-hidden="true" class="text-blue-100/60 transition-transform group-open:rotate-90">
+                  <span aria-hidden="true" class="text-muted-foreground transition-transform group-open:rotate-90">
                     ▸
                   </span>
-                  <span class="w-8 text-blue-100/60">{t.rank}.</span>
+                  <span class="w-8 text-muted-foreground">{t.rank}.</span>
                   <span class="flex-1 font-mono">{t.ticketId}</span>
                   <span class="font-semibold">{scoreFormat.format(t.score)}</span>
                 </summary>
-                <ul class="mt-1 mb-2 ml-16 space-y-0.5 text-blue-100/80">
+                <ul class="text-muted-foreground mt-1 mb-2 ml-16 space-y-0.5">
                   <li data-component="severity">
                     Krytyczność: {t.severity} = {scoreFormat.format(t.points.severity)}
                   </li>
@@ -95,18 +92,15 @@ const ranked = outcome?.ok ? outcome : null;
         </ol>
       )}
       {role === "admin" && (
-        <a href="/admin/weights" class="mt-6 inline-block text-sm text-blue-100/80 underline hover:text-white">
+        <a href="/admin/weights" class:list={cn(buttonVariants({ variant: "link" }), "mt-6 underline")}>
           Wagi reguły
         </a>
       )}
       <form method="POST" action="/api/auth/signout" class="mt-6">
-        <button
-          type="submit"
-          class="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm transition-colors hover:bg-white/20"
-        >
+        <Button type="submit" variant="outline">
           Wyloguj się
-        </button>
+        </Button>
       </form>
-    </div>
+    </Card>
   </div>
 </Layout>
