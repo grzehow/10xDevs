@@ -292,12 +292,12 @@ A merge to `master` deploys. During an auth outage `/` now answers "service unav
 
 #### Automated
 
-- [x] 4.1 The token test passes and fails when a palette class is added
-- [x] 4.2 Lint, unit tests, `astro check` and build pass
-- [x] 4.3 Playwright suite passes
-- [x] 4.4 Screenshots exist for the listed states at both widths
+- [x] 4.1 The token test passes and fails when a palette class is added — b5ab661
+- [x] 4.2 Lint, unit tests, `astro check` and build pass — b5ab661
+- [x] 4.3 Playwright suite passes — b5ab661
+- [x] 4.4 Screenshots exist for the listed states at both widths — b5ab661
 
 #### Manual
 
-- [x] 4.5 Screenshots approved
-- [x] 4.6 Keyboard-only use can upload a file and expand a row
+- [x] 4.5 Screenshots approved — b5ab661
+- [x] 4.6 Keyboard-only use can upload a file and expand a row — b5ab661
