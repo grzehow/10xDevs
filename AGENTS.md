@@ -51,7 +51,7 @@ The other executable check is `npm run smoke` (`scripts/smoke.mjs`) — a live-H
 ## UI
 
 - Design tokens live in `src/styles/global.css`, shared components in `src/components/ui`. Check there first; add a missing one with `npx shadcn@latest add <name>`. It has imported `cn` from a new `cn` npm package here: switch that import to `@/lib/utils` and remove the package.
-- Views use token colour classes and the Tailwind scale: no literal colours (palette classes, hex, colour functions) and no arbitrary pixel or rem values. `src/lib/ui-tokens.test.ts` enforces this on `src/pages/index.astro`.
+- Views use token colour classes and the Tailwind scale: no literal colours (palette classes, hex, colour functions) and no arbitrary pixel or rem values. `src/lib/ui-tokens.test.ts` enforces this on `src/pages/index.astro`; the sign-in and admin views are not migrated yet.
 
 ## Tripwires
 
