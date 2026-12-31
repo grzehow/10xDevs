@@ -3,7 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import { createClient } from "@/lib/supabase";
 import { logError } from "@/lib/log";
 import { WEIGHT_KEYS, type WeightKey } from "@/lib/ranking";
-import { parseWeightsForm } from "@/lib/weights-form";
+import { readWeightsForm } from "@/lib/weights-form";
 import { WEIGHT_LABELS } from "@/lib/weight-labels";
 import { readWeights } from "@/lib/weights-load";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,7 @@ let errors: Partial<Record<WeightKey, string>> = {};
 let formError: string | null = null;
 
 if (Astro.request.method === "POST") {
-  const parsed = parseWeightsForm(await Astro.request.formData().catch(() => new FormData()));
+  const parsed = await readWeightsForm(Astro.request, Astro.locals.role ?? undefined);
   if (parsed.ok) {
     const v = parsed.values;
     const result = supabase

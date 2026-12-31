@@ -1,3 +1,4 @@
+import { logWarn } from "./log.ts";
 import { WEIGHT_KEYS, type WeightKey } from "./ranking.ts";
 
 export const MAX_WEIGHT = 1000;
@@ -27,4 +28,19 @@ export function parseWeightsForm(form: FormData): WeightsFormResult {
   }
 
   return Object.keys(errors).length > 0 ? { ok: false, errors, raw } : { ok: true, values };
+}
+
+/**
+ * Read and validate the posted form. A body that cannot be read is still answered like an empty form, but is logged,
+ * so the two can be told apart. The log carries no submitted value.
+ */
+export async function readWeightsForm(request: Request, role: string | undefined): Promise<WeightsFormResult> {
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch (error) {
+    logWarn("weights.form_unreadable", { route: "/admin/weights", role }, error);
+    form = new FormData();
+  }
+  return parseWeightsForm(form);
 }

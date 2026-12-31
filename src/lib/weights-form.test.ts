@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { describe, test } from "node:test";
+import { describe, mock, test } from "node:test";
 import { WEIGHT_KEYS } from "./ranking.ts";
-import { parseWeightsForm } from "./weights-form.ts";
+import { parseWeightsForm, readWeightsForm } from "./weights-form.ts";
 
 const DEFAULTS = { warning: "1", minor: "5", major: "10", critical: "15", customer: "3", service: "1" };
 
@@ -93,5 +93,46 @@ void describe("parseWeightsForm", () => {
     assert.equal(result.raw.major, "abc");
     assert.equal(result.raw.service, "");
     assert.equal(result.raw.customer, "3");
+  });
+});
+
+const post = (body: BodyInit, contentType?: string) =>
+  new Request("http://localhost/admin/weights", {
+    method: "POST",
+    body,
+    headers: contentType ? { "Content-Type": contentType } : {},
+  });
+
+const readWithWarnings = async (request: Request) => {
+  const warn = mock.method(console, "warn", () => undefined);
+  try {
+    const result = await readWeightsForm(request, "admin");
+    return { result, warns: warn.mock.calls.map((call) => call.arguments[0] as Record<string, unknown>) };
+  } finally {
+    warn.mock.restore();
+  }
+};
+
+void describe("readWeightsForm", () => {
+  void test("logs a body that cannot be read, without its content, and rejects it", async () => {
+    const { result, warns } = await readWithWarnings(post("major=987.65", "text/plain"));
+    assert.equal(result.ok, false);
+    assert.equal(warns.length, 1);
+    assert.equal(warns[0]?.event, "weights.form_unreadable");
+    assert.equal(warns[0].route, "/admin/weights");
+    assert.equal(warns[0].role, "admin");
+    assert.ok(!JSON.stringify(warns).includes("987.65"));
+  });
+
+  void test("rejects a readable form with empty fields without logging", async () => {
+    const { result, warns } = await readWithWarnings(post(new URLSearchParams({ major: "" })));
+    assert.equal(result.ok, false);
+    assert.deepEqual(warns, []);
+  });
+
+  void test("reads a valid form without logging", async () => {
+    const { result, warns } = await readWithWarnings(post(new URLSearchParams(DEFAULTS)));
+    assert.deepEqual(result, { ok: true, values: DEFAULTS });
+    assert.deepEqual(warns, []);
   });
 });
